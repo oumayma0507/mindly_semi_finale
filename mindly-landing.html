@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindly - Bien-être mental étudiant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --brand: #895ef8;
+        --brand-dark: #6a3fd8;
+        --brand-deep: #4a23b0;
+        --tint-50: #f5f1fe;
+        --tint-100: #ebe3fd;
+        --tint-200: #d4c5fb;
+        --tint-300: #baa3f8;
+        --bg: #f0ebfd;
+        --navy: #1a0f3c;
+        --surface: #ffffff;
+        --muted: #756b91;
+        --line: rgba(137, 94, 248, 0.18);
+        --shadow: 0 22px 58px rgba(74, 35, 176, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 1180px;
+        background:
+          radial-gradient(circle at 16% 8%, rgba(137, 94, 248, 0.12), transparent 28%),
+          radial-gradient(circle at 86% 18%, rgba(186, 163, 248, 0.22), transparent 30%),
+          linear-gradient(180deg, #f0ebfd 0%, #f5f1fe 48%, #f0ebfd 100%);
+        color: var(--navy);
+        font-family: "Zain", sans-serif;
+      }
+
+      .blob {
+        position: fixed;
+        z-index: -1;
+        border-radius: 999px;
+        filter: blur(34px);
+        pointer-events: none;
+      }
+
+      .blob-one {
+        left: -120px;
+        top: 70px;
+        width: 360px;
+        height: 360px;
+        background: radial-gradient(circle, rgba(137, 94, 248, 0.22), transparent 68%);
+      }
+
+      .blob-two {
+        right: -140px;
+        top: 220px;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(169, 135, 255, 0.24), transparent 68%);
+      }
+
+      .page {
+        margin: 0 auto;
+        width: 1180px;
+        padding: 54px 0 90px;
+      }
+
+      section {
+        position: relative;
+        padding: 72px 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      .btn,
+      .eyebrow,
+      .chip,
+      .badge,
+      .role-tag,
+      .stat-label,
+      .feature-name {
+        font-weight: 700;
+      }
+
+      p,
+      .card-copy,
+      .small,
+      .sub-feature p {
+        font-weight: 400;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, var(--brand), var(--tint-300));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 16px;
+        border: 1px solid var(--tint-200);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: 0 10px 26px rgba(137, 94, 248, 0.1);
+        color: var(--brand);
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+        box-shadow: 0 0 0 0 rgba(137, 94, 248, 0.35);
+        animation: pulse 1.8s infinite;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 48px;
+        align-items: center;
+        min-height: 720px;
+        padding-top: 34px;
+      }
+
+      .hero h1 {
+        margin-top: 24px;
+        max-width: 570px;
+        font-size: 66px;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+      }
+
+      .tagline {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 28px;
+        line-height: 1.1;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 15px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.76);
+        box-shadow: 0 12px 28px rgba(137, 94, 248, 0.08);
+        color: var(--brand);
+        font-size: 16px;
+      }
+
+      .blockquote {
+        margin-top: 30px;
+        max-width: 610px;
+        border-left: 5px solid var(--brand);
+        padding-left: 20px;
+        color: #5f5675;
+        font-size: 21px;
+        line-height: 1.75;
+      }
+
+      .cta-row,
+      .trust-strip {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .cta-row {
+        gap: 16px;
+        margin-top: 34px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 58px;
+        padding: 0 30px;
+        border-radius: 18px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-size: 19px;
+        line-height: 1;
+        transition: 220ms ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--brand), var(--tint-300));
+        color: white;
+        box-shadow: 0 16px 42px rgba(137, 94, 248, 0.38);
+      }
+
+      .btn-secondary {
+        border-color: var(--tint-200);
+        background: rgba(255, 255, 255, 0.74);
+        color: var(--brand-dark);
+        box-shadow: 0 12px 30px rgba(137, 94, 248, 0.12);
+      }
+
+      .btn:hover,
+      .card:hover,
+      .actor-card:hover,
+      .feature-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .trust-strip {
+        gap: 11px;
+        margin-top: 24px;
+        color: #706783;
+        font-size: 15px;
+      }
+
+      .trust-strip span:not(:last-child)::after {
+        content: "·";
+        margin-left: 11px;
+        color: var(--brand);
+      }
+
+      .bento {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .card,
+      .actor-card,
+      .student-space,
+      .feature-card {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: var(--shadow);
+        transition: 220ms ease;
+      }
+
+      .video-card,
+      .big-five {
+        grid-column: 1 / -1;
+        overflow: hidden;
+      }
+
+      .video-shell {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+        border-radius: 24px 24px 0 0;
+        background:
+          radial-gradient(circle at 76% 20%, rgba(255, 255, 255, 0.2), transparent 12%),
+          radial-gradient(circle at 40% 52%, rgba(169, 135, 255, 0.35), transparent 24%),
+          linear-gradient(135deg, #211052 0%, var(--brand-deep) 48%, var(--brand) 100%);
+        cursor: pointer;
+      }
+
+      .moon {
+        position: absolute;
+        right: 62px;
+        top: 38px;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .moon::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        top: 0;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgba(33, 16, 82, 0.34);
+      }
+
+      .star {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.74);
+        animation: twinkle 2.4s infinite ease-in-out;
+      }
+
+      .star:nth-child(1) {
+        left: 130px;
+        top: 58px;
+      }
+
+      .star:nth-child(2) {
+        left: 380px;
+        top: 42px;
+        animation-delay: 0.4s;
+      }
+
+      .star:nth-child(3) {
+        right: 114px;
+        bottom: 104px;
+        animation-delay: 0.8s;
+      }
+
+      .star:nth-child(4) {
+        left: 250px;
+        top: 132px;
+        animation-delay: 1.2s;
+      }
+
+      .video-badge {
+        position: absolute;
+        left: 24px;
+        top: 22px;
+        z-index: 2;
+        border-radius: 999px;
+        background: rgba(26, 15, 60, 0.78);
+        padding: 9px 15px;
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .play {
+        position: absolute;
+        left: 50%;
+        top: 48%;
+        display: grid;
+        width: 72px;
+        height: 72px;
+        place-items: center;
+        border: 2px solid rgba(255, 255, 255, 0.48);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.17);
+        transform: translate(-50%, -50%);
+        backdrop-filter: blur(8px);
+      }
+
+      .waveform {
+        position: absolute;
+        left: 50%;
+        bottom: 76px;
+        display: flex;
+        align-items: end;
+        gap: 5px;
+        transform: translateX(-50%);
+      }
+
+      .waveform span {
+        width: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.36);
+        animation: wave 1.5s infinite ease-in-out;
+      }
+
+      .waveform span:nth-child(odd) {
+        animation-delay: 0.22s;
+      }
+
+      .progress {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: 26px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        flex: 1;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 78%;
+        border-radius: inherit;
+        background: rgba(255, 255, 255, 0.62);
+        animation: progressLoop 3.4s infinite ease-in-out;
+      }
+
+      .video-footer,
+      .big-five {
+        padding: 24px;
+      }
+
+      .video-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .video-footer h3,
+      .big-five h3 {
+        font-size: 25px;
+      }
+
+      .small {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .badges {
+        display: flex;
+        gap: 10px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 999px;
+        border: 1px solid var(--tint-200);
+        background: var(--tint-50);
+        padding: 9px 13px;
+        color: var(--brand);
+        font-size: 15px;
+      }
+
+      .mini-card {
+        min-height: 190px;
+        padding: 22px;
+      }
+
+      .mini-card:first-of-type {
+        background: linear-gradient(135deg, var(--tint-50), var(--tint-100));
+      }
+
+      .icon-box {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 18px;
+        place-items: center;
+        border-radius: 15px;
+        background: var(--tint-100);
+        color: var(--brand);
+      }
+
+      .mini-card h3 {
+        font-size: 22px;
+      }
+
+      .card-copy {
+        margin-top: 11px;
+        color: #5f5675;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 18px;
+        border-radius: 999px;
+        border: 1px solid var(--tint-200);
+        background: rgba(255, 255, 255, 0.72);
+        padding: 8px 12px;
+        color: var(--brand);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: pulse 1.5s infinite;
+      }
+
+      .orange {
+        border-color: rgba(245, 158, 11, 0.26);
+        background: #fff7ed;
+        color: #c56a10;
+      }
+
+      .big-five-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .stat-label {
+        margin-bottom: 8px;
+        color: var(--navy);
+        font-size: 15px;
+      }
+
+      .stat-track {
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--tint-100);
+      }
+
+      .stat-fill {
+        width: var(--value);
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--brand), var(--tint-300));
+        animation: fillBar 1.2s ease both;
+      }
+
+      .section-head {
+        margin-bottom: 46px;
+      }
+
+      .section-head h2 {
+        margin-top: 18px;
+        font-size: 56px;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
+
+      .section-head p {
+        max-width: 620px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 21px;
+        line-height: 1.55;
+      }
+
+      .actors-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 18px;
+      }
+
+      .actor-card {
+        padding: 28px;
+      }
+
+      .actor-featured {
+        border: 0;
+        background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+        color: white;
+        box-shadow: 0 26px 58px rgba(74, 35, 176, 0.28);
+      }
+
+      .actor-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .role-tag {
+        border-radius: 999px;
+        background: var(--tint-100);
+        padding: 8px 13px;
+        color: var(--brand);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+
+      .actor-featured .role-tag,
+      .actor-featured .pill {
+        border-color: rgba(255, 255, 255, 0.34);
+        background: rgba(255, 255, 255, 0.16);
+        color: white;
+      }
+
+      .actor-card h3 {
+        font-size: 31px;
+      }
+
+      .actor-card p {
+        margin-top: 14px;
+        color: #4b4169;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .actor-featured p {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .actor-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .student-space {
+        margin-top: 46px;
+        padding: 30px;
+        border-radius: 28px;
+      }
+
+      .space-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+
+      .space-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .space-title h3 {
+        font-size: 31px;
+      }
+
+      .feature-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      .student-feature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 68px;
+        border: 1px solid var(--tint-200);
+        border-radius: 17px;
+        background: var(--tint-50);
+        padding: 12px 14px;
+        color: var(--navy);
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .student-feature.wide {
+        grid-column: span 2;
+      }
+
+      .num {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--brand);
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+
+      .feature-card {
+        padding: 24px;
+      }
+
+      .feature-card.featured {
+        transform: scale(1.025);
+        border: 0;
+        background: linear-gradient(150deg, var(--brand), var(--brand-deep));
+        color: white;
+        box-shadow: 0 28px 64px rgba(74, 35, 176, 0.28);
+      }
+
+      .feature-card.featured:hover {
+        transform: translateY(-3px) scale(1.025);
+      }
+
+      .feature-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .feature-number {
+        color: var(--brand);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .featured .feature-number,
+      .featured .card-copy,
+      .featured .feature-name,
+      .featured .sub-feature p {
+        color: white;
+      }
+
+      .feature-card h3 {
+        font-size: 27px;
+        line-height: 1.05;
+      }
+
+      .sub-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .sub-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .sub-feature p {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .feature-name {
+        color: var(--navy);
+        font-size: 16px;
+      }
+
+      .feature-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .status {
+        border-radius: 999px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .green {
+        background: #dcfce7;
+        color: #15803d;
+      }
+
+      .red {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .white {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      .video-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(26, 15, 60, 0.72);
+        backdrop-filter: blur(10px);
+      }
+
+      .video-modal.active {
+        display: flex;
+      }
+
+      .modal-inner {
+        position: relative;
+        width: 860px;
+        aspect-ratio: 16 / 9;
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--navy);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.32);
+      }
+
+      .modal-inner iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .close-modal {
+        position: absolute;
+        right: -18px;
+        top: -18px;
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: white;
+        color: var(--brand);
+        cursor: pointer;
+        font-size: 26px;
+        font-weight: 700;
+        box-shadow: 0 12px 32px rgba(26, 15, 60, 0.24);
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(28px);
+        animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .delay-1 {
+        animation-delay: 0.08s;
+      }
+
+      .delay-2 {
+        animation-delay: 0.16s;
+      }
+
+      .delay-3 {
+        animation-delay: 0.24s;
+      }
+
+      .delay-4 {
+        animation-delay: 0.32s;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        70% {
+          box-shadow: 0 0 0 10px rgba(137, 94, 248, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(137, 94, 248, 0);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.85);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: scaleY(0.72);
+        }
+        50% {
+          transform: scaleY(1.25);
+        }
+      }
+
+      @keyframes progressLoop {
+        0%,
+        100% {
+          width: 22%;
+        }
+        60% {
+          width: 82%;
+        }
+      }
+
+      @keyframes fillBar {
+        from {
+          width: 0;
+        }
+        to {
+          width: var(--value);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob blob-one"></div>
+    <div class="blob blob-two"></div>
+
+    <main class="page">
+      <section class="hero">
+        <div class="fade-up">
+          <div class="eyebrow"><span class="dot"></span>Solution de bien-être étudiant</div>
+          <h1><span class="gradient-text">Mindly</span>, une cellule d'écoute pour les étudiants.</h1>
+          <p class="tagline">Accompagnement intelligent avec l'IA.</p>
+
+          <div class="chips">
+            <span class="chip">ESSTHS·Sousse</span>
+            <span class="chip">100% gratuit</span>
+            <span class="chip">IA intégrée</span>
+            <span class="chip">Données chiffrées</span>
+          </div>
+
+          <p class="blockquote">
+            Parce que la réussite commence par aller bien. Mindly t'accompagne chaque jour — un
+            espace sûr où parler librement, comprendre tes émotions et avancer avec le soutien humain
+            et IA qu'il te faut.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#">Découvrir mon espace</a>
+            <a class="btn btn-secondary" href="#">À propos de nous</a>
+          </div>
+
+          <div class="trust-strip">
+            <span>Certifié ESSTHS</span>
+            <span>Bienveillance garantie</span>
+            <span>Disponible 24h/24</span>
+          </div>
+        </div>
+
+        <div class="bento fade-up delay-2">
+          <article class="card video-card">
+            <div
+              class="video-shell"
+              id="openVideo"
+              data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
+            >
+              <span class="star"></span>
+              <span class="star"></span>
+              <span class="star"></span>
+              <span class="star"></span>
+              <div class="moon"></div>
+              <div class="video-badge">Rêve du 28 Avr</div>
+              <div class="play">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 5v14l11-7-11-7Z" stroke="white" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="waveform">
+                <span style="height: 26px"></span><span style="height: 42px"></span>
+                <span style="height: 31px"></span><span style="height: 58px"></span>
+                <span style="height: 76px"></span><span style="height: 46px"></span>
+                <span style="height: 62px"></span><span style="height: 34px"></span>
+              </div>
+              <div class="progress">
+                <span>0:00</span>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <span>3:42</span>
+              </div>
+            </div>
+            <div class="video-footer">
+              <div>
+                <h3>Journal de rêves</h3>
+                <p class="small">Vidéo illustrée générée par IA</p>
+              </div>
+              <div class="badges">
+                <span class="badge">Vidéo IA</span>
+                <span class="badge">3:42</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card mini-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2" />
+                <path d="M6 11h12v9H6v-9Z" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>Données sécurisées</h3>
+            <p class="card-copy">100% chiffrées, jamais partagées</p>
+            <span class="pill">Privé</span>
+          </article>
+
+          <article class="card mini-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21 11.5a8 8 0 0 1-8 8H6l-3 2v-5a8 8 0 1 1 18-5Z" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>Coach & Psychologue</h3>
+            <p class="card-copy">Humain ou IA, toujours disponible</p>
+            <span class="pill"><span class="live-dot"></span>LIVE</span>
+          </article>
+
+          <article class="card mini-card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2" />
+                <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <h3>Entretien intelligent</h3>
+            <p class="card-copy">Un échange guidé pour mieux comprendre votre état émotionnel</p>
+            <span class="pill orange">Analyse vocale</span>
+          </article>
+
+          <article class="card big-five">
+            <div class="big-five-head">
+              <div>
+                <h3>Analyse Big Five</h3>
+                <p class="small">Portrait psychologique complet par IA</p>
+              </div>
+              <span class="badge">IA</span>
+            </div>
+            <div class="stats">
+              <div><div class="stat-label">Ouverture 78%</div><div class="stat-track"><div class="stat-fill" style="--value: 78%"></div></div></div>
+              <div><div class="stat-label">Conscience 64%</div><div class="stat-track"><div class="stat-fill" style="--value: 64%"></div></div></div>
+              <div><div class="stat-label">Amabilité 85%</div><div class="stat-track"><div class="stat-fill" style="--value: 85%"></div></div></div>
+              <div><div class="stat-label">Stabilité 72%</div><div class="stat-track"><div class="stat-fill" style="--value: 72%"></div></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head fade-up">
+          <div class="eyebrow"><span class="dot"></span>Les acteurs de la plateforme</div>
+          <h2>Qui utilise <span class="gradient-text">Mindly</span> ?</h2>
+        </div>
+
+        <div class="actors-grid">
+          <article class="actor-card actor-featured fade-up delay-1">
+            <div class="actor-top">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="m4 10 8-4 8 4-8 4-8-4Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M6 12v4c2 2 10 2 12 0v-4" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+              <span class="role-tag">L'acteur principal</span>
+            </div>
+            <h3>Étudiant·e</h3>
+            <p>Accède à un espace complet de bien-être mental : entretiens IA, journal de rêves, coaching et suivi personnalisé.</p>
+            <div class="actor-footer">
+              <span class="pill">12 400+ utilisateurs</span>
+              <span class="pill">Actif</span>
+            </div>
+          </article>
+
+          <article class="actor-card fade-up delay-2">
+            <div class="actor-top">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M21 11.5a8 8 0 0 1-8 8H6l-3 2v-5a8 8 0 1 1 18-5Z" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+              <span class="role-tag">L'accompagnateur</span>
+            </div>
+            <h3>Coach</h3>
+            <p>Suit les étudiants en difficulté, répond à leurs messages et propose des séances d'accompagnement personnalisées.</p>
+            <div class="actor-footer">
+              <span class="pill">Humain ou IA</span>
+              <span class="pill"><span class="live-dot"></span>Live</span>
+            </div>
+          </article>
+
+          <article class="actor-card fade-up delay-3">
+            <div class="actor-top">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+              <span class="role-tag">L'expert clinique</span>
+            </div>
+            <h3>Psychologue</h3>
+            <p>Reçoit les étudiants en état critique, gère les rendez-vous et accède aux analyses de personnalité partagées.</p>
+            <div class="actor-footer">
+              <span class="pill">Certifiés</span>
+              <span class="pill">Agréé</span>
+            </div>
+          </article>
+        </div>
+
+        <article class="student-space fade-up delay-4">
+          <div class="space-head">
+            <div class="space-title">
+              <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5h16v14H4V5Z" stroke="currentColor" stroke-width="2" />
+                  <path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+              <div>
+                <h3>Espace Étudiant·e</h3>
+                <p class="small">Tout ce que l'étudiant peut faire dans Mindly</p>
+              </div>
+            </div>
+            <span class="badge">8 fonctionnalités</span>
+          </div>
+          <div class="feature-list">
+            <div class="student-feature"><span class="num">1</span>Passer l'entretien Big Five</div>
+            <div class="student-feature"><span class="num">2</span>Télécharger son analyse PDF</div>
+            <div class="student-feature"><span class="num">3</span>Écrire et analyser ses rêves</div>
+            <div class="student-feature"><span class="num">4</span>Voir la vidéo IA de son rêve</div>
+            <div class="student-feature"><span class="num">5</span>Chatter avec un coach IA ou humain</div>
+            <div class="student-feature"><span class="num">6</span>Prendre RDV chez un psychologue</div>
+            <div class="student-feature wide"><span class="num">7</span>Suivre son évolution hebdomadaire</div>
+            <div class="student-feature wide"><span class="num">8</span>Accéder à son journal personnel</div>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head fade-up">
+          <div class="eyebrow"><span class="dot"></span>Espace Étudiant</div>
+          <h2>4 fonctionnalités pensées pour toi</h2>
+          <p>De l'analyse de personnalité à la prise en charge urgente, Mindly couvre chaque étape de ton bien-être.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card fade-up delay-1">
+            <div class="feature-top"><span class="feature-number">01</span><div class="icon-box"></div></div>
+            <h3>Entretien Big Five</h3>
+            <p class="card-copy">Connais-toi toi-même grâce à l'IA</p>
+            <div class="sub-list">
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Entretien IA adaptatif</div><p>Questions guidées selon ton profil.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Rapport de personnalité</div><p>Lecture claire de tes tendances.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Export PDF</div><p>Document prêt à télécharger.</p></div></div>
+            </div>
+            <div class="feature-footer"><span class="badge">IA · PDF</span><span class="status green">GRATUIT</span></div>
+          </article>
+
+          <article class="feature-card featured fade-up delay-2">
+            <div class="feature-top"><span class="feature-number">02</span><span class="status white">NEW</span></div>
+            <h3>Journal de rêves</h3>
+            <p class="card-copy">Explore ton inconscient chaque nuit</p>
+            <div class="sub-list">
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Écris ton rêve</div><p>Capture les détails au réveil.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Analyse symbolique</div><p>Repère les émotions récurrentes.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Vidéo illustrée</div><p>Transforme ton rêve en récit visuel.</p></div></div>
+            </div>
+            <div class="feature-footer"><span class="pill">IA · Vidéo</span><span class="status white">EXCLUSIF</span></div>
+          </article>
+
+          <article class="feature-card fade-up delay-3">
+            <div class="feature-top"><span class="feature-number">03</span><div class="icon-box"></div></div>
+            <h3>Chat avec un coach</h3>
+            <p class="card-copy">Un soutien humain ou IA quand tu en as besoin</p>
+            <div class="sub-list">
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Smart Coach IA</div><p>Réponses rapides et adaptées.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Coach humain certifié</div><p>Accompagnement bienveillant.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">100% confidentiel</div><p>Échanges protégés.</p></div></div>
+            </div>
+            <div class="feature-footer"><span class="badge">Humain · IA</span><span class="status green"><span class="live-dot"></span> LIVE</span></div>
+          </article>
+
+          <article class="feature-card fade-up delay-4">
+            <div class="feature-top"><span class="feature-number">04</span><div class="icon-box"></div></div>
+            <h3>RDV Psychologue</h3>
+            <p class="card-copy">Une aide prioritaire quand la situation devient critique</p>
+            <div class="sub-list">
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Détection de crise</div><p>Signaux d'alerte mieux identifiés.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Prise de RDV</div><p>Créneaux disponibles rapidement.</p></div></div>
+              <div class="sub-feature"><div class="icon-box"></div><div><div class="feature-name">Suivi post-consultation</div><p>Continuité après le rendez-vous.</p></div></div>
+            </div>
+            <div class="feature-footer"><span class="badge">Prioritaire</span><span class="status red">URGENT</span></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="video-modal" id="videoModal" aria-hidden="true">
+      <div class="modal-inner">
+        <button class="close-modal" id="closeVideo" type="button" aria-label="Fermer">×</button>
+        <iframe id="videoFrame" title="Vidéo Mindly" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <script>
+      const openVideo = document.getElementById("openVideo");
+      const modal = document.getElementById("videoModal");
+      const frame = document.getElementById("videoFrame");
+      const closeVideo = document.getElementById("closeVideo");
+
+      openVideo.addEventListener("click", () => {
+        frame.src = openVideo.dataset.src;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+      });
+
+      closeVideo.addEventListener("click", () => {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        frame.src = "";
+      });
+    </script>
+  </body>
+</html>

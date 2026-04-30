@@ -1,0 +1,571 @@
+﻿@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.mjs';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
+@custom-variant md (@media (width >= theme(--breakpoint-md)));
+@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+
+@plugin "@tailwindcss/typography";
+
+@source inline("lg:col-span-4");
+@source inline("lg:col-span-6");
+@source inline("lg:col-span-8");
+@source inline("lg:col-span-12");
+@source inline("border-border");
+@source inline("bg-card");
+@source inline("border-error");
+@source inline("bg-error/30");
+@source inline("border-success");
+@source inline("bg-success/30");
+@source inline("border-warning");
+@source inline("bg-warning/30");
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 86rem;
+
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-zain);
+}
+
+/* ============================= */
+/* PALETTE MINDLY */
+/* ============================= */
+
+:root {
+  /* Backgrounds */
+  --mindly-bg: #F8F5FF;
+  --mindly-bg-soft: #F7F3FF;
+  --mindly-bg-strong: #F3F0FF;
+  --mindly-bg-lavender: #EBE3FD;
+  --mindly-bg-pale: #FAF7FF;
+
+  /* Surfaces */
+  --mindly-white: #FFFFFF;
+  --mindly-surface: #FFFFFF;
+  --mindly-surface-soft: #F8F5FF;
+  --mindly-surface-glass: rgba(255, 255, 255, 0.88);
+
+  /* Violet principal */
+  --mindly-primary: #895EF8;
+  --mindly-primary-light: #A987FF;
+  --mindly-primary-dark: #5B2BE3;
+  --mindly-primary-deep: #4A23B0;
+  --mindly-primary-muted: #6F4DD7;
+  --mindly-primary-soft: #D4C5FB;
+  --mindly-primary-soft-2: #E9E5F5;
+  --mindly-primary-soft-3: var(--mindly-primary-soft-3);
+
+  /* Violet secondaire */
+  --mindly-secondary: #B793E6;
+  --mindly-secondary-light: #D091EF;
+  --mindly-secondary-soft: #F5EFFF;
+
+  /* Lavenders */
+  --mindly-lavender-50: #FBF9FF;
+  --mindly-lavender-100: #F8F5FF;
+  --mindly-lavender-150: #F6F1FF;
+  --mindly-lavender-200: #F5F1FE;
+  --mindly-lavender-250: #F5EFFF;
+  --mindly-lavender-300: #F0EBFF;
+  --mindly-lavender-350: #EEE7FF;
+  --mindly-lavender-400: #EFE7FF;
+  --mindly-lavender-500: #E4DBFF;
+  --mindly-lavender-600: #DCCEFF;
+  --mindly-lavender-700: #D9C7FF;
+  --mindly-lavender-800: #D8C8FF;
+  --mindly-lavender-900: #C9B2FF;
+
+  /* Textes */
+  --mindly-text: #3B2A5A;
+  --mindly-text-strong: #1F0A4E;
+  --mindly-text-dark: #1A0F3C;
+  --mindly-text-muted: #6B7280;
+  --mindly-text-soft: #777096;
+  --mindly-text-slate: #334155;
+  --mindly-text-purple: #25165F;
+  --mindly-title-blue: #24118F;
+
+  /* Borders */
+  --mindly-border: #E9E5F5;
+  --mindly-border-soft: #E6DCF8;
+  --mindly-border-violet: #D4C5FB;
+  --mindly-border-strong: #BFA7FF;
+  --mindly-border-light: #CDBAF3;
+
+  /* Icônes et détails */
+  --mindly-purple-icon: #5B3FE6;
+  --mindly-purple-link: #6C52E4;
+  --mindly-purple-note: #7C5FCF;
+  --mindly-purple-muted: #8B7AC8;
+  --mindly-purple-border: #C4A8ED;
+
+  /* États */
+  --mindly-success: #4ADE80;
+  --mindly-warning: #F59E0B;
+  --mindly-danger: #DC2626;
+
+  --mindly-green: #22C55E;
+  --mindly-green-soft: #DCFCE7;
+  --mindly-green-text: #15803D;
+  --mindly-green-dark: #16A34A;
+  --mindly-green-border: #86EFAC;
+
+  --mindly-red-soft: #FEE2E2;
+  --mindly-red-text: #B91C1C;
+  --mindly-orange: #D97706;
+
+  /* Contact / formulaires */
+  --mindly-contact-muted: #64748B;
+  --mindly-contact-border: #E9DEFB;
+  --mindly-input-soft: #EBE4FF;
+  --mindly-focus-ring: rgba(124, 58, 237, 0.13);
+  --mindly-error-soft: rgba(220, 38, 38, 0.10);
+
+  /* Gradients */
+  --mindly-gradient-primary: linear-gradient(90deg, var(--mindly-primary), var(--mindly-primary-light));
+  --mindly-gradient-hero: linear-gradient(135deg, var(--mindly-primary), var(--mindly-primary-light));
+  --mindly-gradient-center: radial-gradient(circle at 50% 10%, #CDBBFF 0%, var(--mindly-primary) 56%, var(--mindly-primary-dark) 100%);
+
+  /* Ombres */
+  --mindly-shadow-xs: 0 8px 20px rgba(110, 75, 206, 0.10);
+  --mindly-shadow-sm: 0 12px 28px rgba(111, 77, 215, 0.16);
+  --mindly-shadow-md: 0 16px 38px rgba(111, 77, 215, 0.10);
+  --mindly-shadow-lg: 0 18px 44px rgba(111, 77, 215, 0.11);
+  --mindly-shadow-xl: 0 24px 62px rgba(111, 77, 215, 0.16);
+
+  /* Radius */
+  --mindly-radius-sm: 12px;
+  --mindly-radius-md: 18px;
+  --mindly-radius-lg: 24px;
+  --mindly-radius-xl: 28px;
+  --mindly-radius-2xl: 32px;
+  --mindly-radius-pill: 999px;
+
+  /* Alias pour ancien code si certains fichiers utilisent déjà --color-* */
+  --color-page-bg: var(--mindly-bg);
+  --color-primary-violet: var(--mindly-primary);
+  --color-primary-violet-light: var(--mindly-primary-light);
+  --color-primary-violet-dark: var(--mindly-primary-dark);
+  --color-primary-violet-deep: var(--mindly-primary-deep);
+  --color-primary-violet-muted: var(--mindly-primary-muted);
+  --color-primary-violet-soft: var(--mindly-bg-strong);
+
+  --color-text-main: var(--mindly-text);
+  --color-text-strong: var(--mindly-text-strong);
+  --color-text-dark: var(--mindly-text-dark);
+  --color-text-muted: var(--mindly-text-muted);
+  --color-text-soft: var(--mindly-text-soft);
+  --color-text-slate: var(--mindly-text-slate);
+
+  --color-border-violet: var(--mindly-border-violet);
+  --color-border-violet-soft: var(--mindly-border);
+  --color-border-violet-light: var(--mindly-border-light);
+
+  /* Mapping Tailwind / shadcn */
+  --background: var(--mindly-bg);
+  --foreground: var(--mindly-text-strong);
+
+  --card: var(--mindly-surface);
+  --card-foreground: var(--mindly-text-strong);
+
+  --popover: var(--mindly-surface);
+  --popover-foreground: var(--mindly-text-strong);
+
+  --primary: var(--mindly-primary);
+  --primary-foreground: var(--mindly-white);
+
+  --secondary: var(--mindly-bg-strong);
+  --secondary-foreground: var(--mindly-text);
+
+  --muted: var(--mindly-bg-strong);
+  --muted-foreground: var(--mindly-text-muted);
+
+  --accent: var(--mindly-bg-soft);
+  --accent-foreground: var(--mindly-primary);
+
+  --destructive: var(--mindly-danger);
+  --destructive-foreground: var(--mindly-white);
+
+  --border: var(--mindly-border);
+  --input: var(--mindly-border-violet);
+  --ring: var(--mindly-primary);
+
+  --chart-1: var(--mindly-primary);
+  --chart-2: var(--mindly-primary-light);
+  --chart-3: var(--mindly-secondary);
+  --chart-4: var(--mindly-warning);
+  --chart-5: var(--mindly-success);
+
+  --radius: 0.625rem;
+
+  --sidebar: var(--mindly-surface);
+  --sidebar-foreground: var(--mindly-text-strong);
+  --sidebar-primary: var(--mindly-primary);
+  --sidebar-primary-foreground: var(--mindly-white);
+  --sidebar-accent: var(--mindly-bg-strong);
+  --sidebar-accent-foreground: var(--mindly-text);
+  --sidebar-border: var(--mindly-border);
+  --sidebar-ring: var(--mindly-primary);
+
+  --success: var(--mindly-success);
+  --warning: var(--mindly-warning);
+  --error: var(--mindly-danger);
+}
+
+[data-theme='dark'] {
+  --background: var(--mindly-bg);
+  --foreground: var(--mindly-text-strong);
+
+  --card: var(--mindly-surface);
+  --card-foreground: var(--mindly-text-strong);
+
+  --popover: var(--mindly-surface);
+  --popover-foreground: var(--mindly-text-strong);
+
+  --primary: var(--mindly-primary);
+  --primary-foreground: var(--mindly-white);
+
+  --secondary: var(--mindly-bg-strong);
+  --secondary-foreground: var(--mindly-text);
+
+  --muted: var(--mindly-bg-strong);
+  --muted-foreground: var(--mindly-text-muted);
+
+  --accent: var(--mindly-bg-soft);
+  --accent-foreground: var(--mindly-primary);
+
+  --destructive: var(--mindly-danger);
+  --destructive-foreground: var(--mindly-white);
+
+  --border: var(--mindly-border);
+  --input: var(--mindly-border-violet);
+  --ring: var(--mindly-primary);
+
+  --sidebar: var(--mindly-surface);
+  --sidebar-foreground: var(--mindly-text-strong);
+  --sidebar-primary: var(--mindly-primary);
+  --sidebar-primary-foreground: var(--mindly-white);
+  --sidebar-accent: var(--mindly-bg-strong);
+  --sidebar-accent-foreground: var(--mindly-text);
+  --sidebar-border: var(--mindly-border);
+  --sidebar-ring: var(--mindly-primary);
+
+  --success: var(--mindly-success);
+  --warning: var(--mindly-warning);
+  --error: var(--mindly-danger);
+}
+
+/* ============================= */
+/* TAILWIND TOKEN MAPPING */
+/* ============================= */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
+  --animate-shine: shine var(--duration) infinite linear;
+  --animate-pulse: pulse var(--duration) ease-out infinite;
+  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* ============================= */
+/* ANIMATIONS */
+/* ============================= */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+  }
+  100% {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse-color, rgba(137, 94, 248, 0.35));
+  }
+  50% {
+    box-shadow: 0 0 0 var(--distance) var(--pulse-color, rgba(137, 94, 248, 0.15));
+  }
+}
+
+@keyframes pulse-ripple {
+  0% {
+    box-shadow: 0 0 0 0 var(--pulse-color, rgba(137, 94, 248, 0.45));
+  }
+  100% {
+    box-shadow: 0 0 0 var(--distance) rgba(137, 94, 248, 0);
+  }
+}
+
+/* ============================= */
+/* UTILITIES */
+/* ============================= */
+
+@layer utilities {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @variant sm {
+    .container {
+      max-width: var(--breakpoint-sm);
+    }
+  }
+
+  @variant md {
+    .container {
+      max-width: var(--breakpoint-md);
+      padding-inline: 2rem;
+    }
+  }
+
+  @variant lg {
+    .container {
+      max-width: var(--breakpoint-lg);
+    }
+  }
+
+  @variant xl {
+    .container {
+      max-width: var(--breakpoint-xl);
+    }
+  }
+
+  @variant 2xl {
+    .container {
+      max-width: var(--breakpoint-2xl);
+    }
+  }
+
+  .mindly-gradient-text {
+    background: var(--mindly-gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mindly-page-bg {
+    background-color: var(--mindly-bg);
+  }
+
+  .mindly-card {
+    background: var(--mindly-surface);
+    border: 1px solid var(--mindly-border);
+    border-radius: var(--mindly-radius-lg);
+    box-shadow: var(--mindly-shadow-md);
+  }
+
+  .mindly-card-soft {
+    background: var(--mindly-bg-soft);
+    border: 1px solid var(--mindly-border-violet);
+    border-radius: var(--mindly-radius-lg);
+    box-shadow: var(--mindly-shadow-sm);
+  }
+
+  .mindly-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--mindly-radius-pill);
+    border: 1px solid var(--mindly-border-light);
+    background: var(--mindly-bg);
+    color: var(--mindly-primary-muted);
+    font-weight: 700;
+  }
+}
+
+/* ============================= */
+/* BASE */
+/* ============================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background-color: var(--background);
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+    font-family: var(--font-zain), sans-serif;
+    font-weight: 400;
+  }
+
+  main {
+    background-color: var(--background);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-zain), sans-serif !important;
+    font-weight: 700 !important;
+  }
+
+  h2[data-font-display='true'] {
+    font-family: var(--font-display), Georgia, 'Times New Roman', serif !important;
+    font-weight: 800 !important;
+  }
+
+  h2[data-font-hero='true'] {
+    font-family: var(--font-zain), sans-serif !important;
+    font-weight: 700 !important;
+  }
+
+  h1[data-font-jakarta-light='true'],
+  h2[data-font-jakarta-light='true'] {
+    font-family: var(--font-jakarta), sans-serif !important;
+    font-weight: 300 !important;
+  }
+
+  h1[data-font-jakarta-semibold='true'],
+  h2[data-font-jakarta-semibold='true'] {
+    font-family: var(--font-jakarta), sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  p,
+  li,
+  input,
+  textarea,
+  select,
+  button {
+    font-family: var(--font-zain), sans-serif;
+  }
+
+  p,
+  li {
+    font-weight: 400;
+  }
+}
+
+/* ============================= */
+/* STATIC MODE */
+/* ============================= */
+
+html {
+  opacity: 0;
+}
+
+html[data-theme='dark'],
+html[data-theme='light'] {
+  opacity: initial;
+}
+
+html[data-static='true'] *,
+html[data-static='true'] *::before,
+html[data-static='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-static='true'] *:hover,
+html[data-static='true'] *:focus,
+html[data-static='true'] *:active {
+  transform: none !important;
+}
+
+html[data-static='true'] {
+  scroll-behavior: auto !important;
+}
