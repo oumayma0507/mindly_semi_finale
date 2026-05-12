@@ -73,7 +73,7 @@ export const RoleCardsBlock: React.FC<Props> = ({ title, subtitle, cards }) => {
 
                 <Link
                   href={card.link}
-                  className="inline-block rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-8 py-3 font-medium text-white transition hover:scale-105"
+                  className="inline-block rounded-full bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-8 py-3 font-medium text-white transition hover:scale-105"
                 >
                   Continuer
                 </Link>
@@ -85,4 +85,3 @@ export const RoleCardsBlock: React.FC<Props> = ({ title, subtitle, cards }) => {
     </section>
   )
 }
-

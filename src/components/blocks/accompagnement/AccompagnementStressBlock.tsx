@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { motion, useInView } from 'framer-motion'
@@ -10,7 +10,7 @@ import {
   HeartPulse,
 } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 const BOTTOM = 170
 

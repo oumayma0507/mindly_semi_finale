@@ -44,7 +44,7 @@ export default function StudentAppointmentsPage() {
         <button
           type="button"
           disabled
-          className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-400 to-violet-400 px-5 py-2.5 text-sm font-semibold text-white opacity-60 cursor-not-allowed"
+          className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-5 py-2.5 text-sm font-semibold text-white opacity-60 cursor-not-allowed"
         >
           <Plus className="h-4 w-4" />
           Demander un rendez-vous

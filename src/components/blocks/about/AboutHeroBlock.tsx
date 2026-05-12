@@ -82,7 +82,7 @@ export default function AboutHeroBlock() {
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <div className="relative grid gap-3 lg:block lg:h-[465px]">
           <motion.div
-            className="relative mx-auto flex min-h-[72px] w-full max-w-[150px] items-center justify-center rounded-[28px] border border-white/75 bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] text-white shadow-[0_18px_48px_rgba(137,94,248,0.25),inset_0_0_0_7px_rgba(255,255,255,0.16)] lg:absolute lg:left-[calc(50%-75px)] lg:top-[218px]"
+            className="relative mx-auto flex min-h-[72px] w-full max-w-[150px] items-center justify-center rounded-[28px] border border-white/75 bg-[linear-gradient(90deg,#895ef8,#a987ff)] text-white shadow-[0_18px_48px_rgba(137,94,248,0.25),inset_0_0_0_7px_rgba(255,255,255,0.16)] lg:absolute lg:left-[calc(50%-75px)] lg:top-[218px]"
             animate={shouldReduceMotion ? undefined : { scale: [1, 1.035, 1] }}
             transition={shouldReduceMotion ? undefined : { duration: 2.4, ease: 'easeInOut', repeat: Infinity }}
           >
@@ -113,9 +113,9 @@ export default function AboutHeroBlock() {
               >
                 <Link
                   href={href}
-                  className="group relative flex min-h-[96px] w-full items-center gap-3 rounded-[18px] border border-[var(--mindly-lavender-800)] bg-white/88 p-4 text-left shadow-[0_16px_36px_rgba(137,94,248,0.10)] transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)]/50 hover:shadow-[0_22px_50px_rgba(137,94,248,0.16)]"
+                  className="group relative flex min-h-[96px] w-full items-center gap-3 rounded-[18px] border border-[var(--mindly-lavender-800)] bg-[var(--mindly-surface-glass)] p-4 text-left shadow-[0_16px_36px_rgba(137,94,248,0.10)] transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)]/50 hover:shadow-[0_22px_50px_rgba(137,94,248,0.16)]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mindly-primary-soft-3)] bg-white text-[var(--mindly-primary)] shadow-[0_10px_20px_rgba(137,94,248,0.13)]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mindly-primary-soft-3)] bg-[var(--mindly-surface-soft)] text-[var(--mindly-primary)] shadow-[0_10px_20px_rgba(137,94,248,0.13)]">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span>

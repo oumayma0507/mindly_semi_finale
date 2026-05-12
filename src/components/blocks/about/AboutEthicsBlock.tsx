@@ -29,7 +29,7 @@ export default function AboutEthicsBlock() {
       Icon: ShieldCheck,
       titre: isFr ? 'Securite' : 'Security',
       description: isFr
-        ? 'La plateforme est protegee par des protocoles avances : magic link, chiffrement E2E et authentification securisee.'
+        ? 'La plateforme est protegee par des protocoles avances : magic link, chiffrement et authentification securisee.'
         : 'The platform is protected by advanced protocols: magic link, end-to-end encryption, and secure authentication.',
       citation: isFr ? '"Votre securite, notre priorite absolue."' : '"Your security, our absolute priority."',
     },
@@ -79,7 +79,7 @@ export default function AboutEthicsBlock() {
         {valeurs.map((valeur, index) => (
           <motion.article
             key={valeur.titre}
-            className="group relative overflow-hidden rounded-[24px] border border-[var(--mindly-primary-soft)]/70 bg-white/90 p-6 text-[var(--mindly-text-dark)] shadow-[0_22px_58px_rgba(74,35,176,0.12)] transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)] hover:shadow-[0_30px_76px_rgba(74,35,176,0.34)]"
+            className="group relative overflow-hidden rounded-[24px] border border-[var(--mindly-primary-soft)]/70 bg-[var(--mindly-surface)] p-6 text-[var(--mindly-text-dark)] shadow-[0_22px_58px_rgba(74,35,176,0.12)] transition-all duration-300 ease-out hover:-translate-y-[6px] hover:border-[var(--mindly-primary)] hover:shadow-[0_30px_76px_rgba(74,35,176,0.34)]"
             style={{ animationDelay: `${index * 80}ms` }}
             initial={cardInitial}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}

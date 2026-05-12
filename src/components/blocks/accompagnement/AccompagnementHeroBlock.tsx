@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { BlurFade } from '@/components/ui/blur-fade'
@@ -9,7 +9,7 @@ import {
   appBadgeCtaSecondaryClass,
   sectionBadgeClass,
   sectionBadgeDotClass,
-} from '@/components/shared/AppBadge'
+} from '@/components/ui/badge'
 import { useLanguage } from '@/contexts/LanguageContext'
 import {
   BrainCircuit,
@@ -65,20 +65,20 @@ export default function AccompagnementHeroBlock() {
   ]
 
   const renderNodeIcon = (icon: string) => (
-    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--mindly-bg-strong)]">
-      {icon === 'mic' && <Mic className="h-5 w-5 text-[var(--mindly-primary)]" />}
-      {icon === 'clipboard' && <ClipboardList className="h-5 w-5 text-[var(--mindly-primary)]" />}
-      {icon === 'heart' && <Heart className="h-5 w-5 text-[var(--mindly-primary)]" />}
-      {icon === 'play' && <Play className="h-5 w-5 text-[var(--mindly-primary)]" />}
-      {icon === 'handshake' && <Handshake className="h-5 w-5 text-[var(--mindly-primary)]" />}
-      {icon === 'moon' && <MoonStar className="h-5 w-5 text-[var(--mindly-primary)]" />}
+    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(90deg,#895ef8,#a987ff)] shadow-[0_10px_22px_rgba(137,94,248,0.24)]">
+      {icon === 'mic' && <Mic className="h-5 w-5 text-white" />}
+      {icon === 'clipboard' && <ClipboardList className="h-5 w-5 text-white" />}
+      {icon === 'heart' && <Heart className="h-5 w-5 text-white" />}
+      {icon === 'play' && <Play className="h-5 w-5 text-white" />}
+      {icon === 'handshake' && <Handshake className="h-5 w-5 text-white" />}
+      {icon === 'moon' && <MoonStar className="h-5 w-5 text-white" />}
     </div>
   )
 
   const renderNode = (node: (typeof nodes)[number], index: number) => (
     <div
       key={index}
-      className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-[var(--mindly-border)] bg-white text-center shadow-[0_14px_35px_rgba(137,94,248,0.10)]"
+      className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-[var(--mindly-primary-soft)] bg-[var(--mindly-primary-soft-3)] text-center shadow-[0_14px_35px_rgba(137,94,248,0.14)]"
     >
       {node.badge && (
         <div className="absolute -right-2 -top-2 rounded-full bg-[var(--mindly-primary)] px-2.5 py-1 text-[10px] font-bold text-white shadow-[0_8px_18px_rgba(137,94,248,0.25)]">
@@ -198,9 +198,9 @@ export default function AccompagnementHeroBlock() {
           <BlurFade delay={0.55} inView>
             <div className="mt-8">
               <div className="flex flex-wrap gap-5">
-                <AppBadge asChild size="md" className={appBadgeCtaClass}>
-                  <Link href="/se-connecter">{t.hero.ctaMain}</Link>
-                </AppBadge>
+                <Link href="/se-connecter" className={appBadgeCtaClass}>
+                  {t.hero.ctaMain}
+                </Link>
 
                 <AppBadge asChild size="md" className={appBadgeCtaSecondaryClass}>
                   <Link href="/fonctionnalites">
@@ -243,7 +243,7 @@ export default function AccompagnementHeroBlock() {
             />
           </svg>
 
-          <div className="absolute z-20 flex h-[118px] w-[118px] items-center justify-center rounded-full border border-[var(--mindly-primary-light)]/45 bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] shadow-[0_22px_45px_rgba(137,94,248,0.34)]">
+          <div className="absolute z-20 flex h-[118px] w-[118px] items-center justify-center rounded-full border border-[var(--mindly-primary-light)]/45 bg-[linear-gradient(90deg,#895ef8,#a987ff)] shadow-[0_22px_45px_rgba(137,94,248,0.34)]">
             <div className="absolute inset-2 rounded-full border border-white/40" />
             <div className="absolute inset-5 rounded-full border border-white/30" />
             <BrainCircuit className="relative h-12 w-12 text-white" />

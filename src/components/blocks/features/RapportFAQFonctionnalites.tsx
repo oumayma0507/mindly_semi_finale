@@ -12,7 +12,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
-import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 const reportTraits = [
   {

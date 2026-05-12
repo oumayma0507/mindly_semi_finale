@@ -1,9 +1,9 @@
-﻿'use client'
+'use client'
 
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
-import { AppBadge, sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { AppBadge, sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { useLanguage } from '@/contexts/LanguageContext'
 
@@ -121,6 +121,9 @@ export default function AboutTeamBlock() {
   const titleInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
   const cardInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.96 }
   const cardAnimate = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
+  const specialistSectionInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }
+  const specialistCardInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 34, scale: 0.96 }
+  const specialistItemInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
   const imageInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.08 }
   const imageAnimate = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
   const badgeInsideInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
@@ -178,10 +181,10 @@ export default function AboutTeamBlock() {
               }}
             >
             <Card
-              className="relative h-full min-h-[250px] overflow-hidden rounded-[1.6rem] border border-[var(--mindly-border)] bg-white p-7 shadow-[0_18px_44px_rgba(111,77,215,0.11)] transition-all duration-300 ease-out group-hover:-translate-y-[6px] group-hover:border-[var(--mindly-purple-border)] group-hover:shadow-[0_24px_62px_rgba(111,77,215,0.18)]"
+              className="relative h-full min-h-[250px] overflow-hidden rounded-[1.6rem] border border-[var(--mindly-border)] bg-[var(--mindly-surface)] p-7 shadow-[0_18px_44px_rgba(111,77,215,0.11)] transition-all duration-300 ease-out group-hover:-translate-y-[6px] group-hover:border-[var(--mindly-purple-border)] group-hover:shadow-[0_24px_62px_rgba(111,77,215,0.18)]"
             >
-              <span className="pointer-events-none absolute -left-6 top-[-14px] h-20 w-20 rounded-full bg-[var(--mindly-lavender-250)]" />
-              <span className="pointer-events-none absolute -right-8 bottom-3 h-32 w-32 rounded-full bg-[var(--mindly-lavender-150)]" />
+              <span className="pointer-events-none absolute -left-6 top-[-14px] h-20 w-20 rounded-full bg-[var(--mindly-primary)]/14" />
+              <span className="pointer-events-none absolute -right-8 bottom-3 h-32 w-32 rounded-full bg-[var(--mindly-primary-light)]/16" />
               <CardContent className="relative p-0">
                 <div className="grid gap-5 sm:grid-cols-[1fr_150px] sm:items-start">
                   <div className="space-y-3">
@@ -214,7 +217,7 @@ export default function AboutTeamBlock() {
                       {lang === 'fr' ? fondatrice.descriptionFr : fondatrice.descriptionEn}
                     </p>
                     <p className="flex items-center gap-2 text-[14px] text-[var(--mindly-text)]">
-                      <span className="h-2 w-2 rounded-full bg-[var(--mindly-secondary-light)]" />
+                      <span className="h-2 w-2 rounded-full bg-[var(--mindly-primary)]" />
                       <span>
                         <span className="font-semibold">{lang === 'fr' ? 'Specialite' : 'Specialty'} :</span>{' '}
                         {lang === 'fr' ? fondatrice.specialiteFr : fondatrice.specialiteEn}
@@ -274,7 +277,7 @@ export default function AboutTeamBlock() {
           </h2>
         </div>
         <div className="max-w-3xl">
-          <Card className="rounded-[1.4rem] border border-[var(--mindly-border)] bg-white p-6 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
+          <Card className="rounded-[1.4rem] border border-[var(--mindly-border)] bg-[var(--mindly-surface)] p-6 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
             <CardContent className="space-y-4 p-0">
               <AppBadge variant="outline" size="sm" casing="upper" className={familyBadgeClass}>
                 {lang === 'fr' ? 'Encadrante' : 'Supervisor'}
@@ -296,14 +299,27 @@ export default function AboutTeamBlock() {
       </div>
 
       {/* Spécialistes */}
-      <div id="equipe-specialistes" className="scroll-mt-28 space-y-6">
+      <motion.div
+        id="equipe-specialistes"
+        className="scroll-mt-28 space-y-6"
+        initial={specialistSectionInitial}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65, ease: smoothEase }}
+      >
         <div className="text-left">
           <div className="flex justify-start">
             <AppBadge dot dotClassName={sectionBadgeDotClass} variant="outline" casing="upper" className={familyBadgeClass}>
               {eq.specialistesBadge}
             </AppBadge>
           </div>
-          <h2 className="mt-3 font-[family-name:var(--font-zain)] text-[36px] font-bold leading-[1.06] tracking-normal text-[var(--mindly-text)] sm:text-[44px]">
+          <motion.h2
+            className="mt-3 font-[family-name:var(--font-zain)] text-[36px] font-bold leading-[1.06] tracking-normal text-[var(--mindly-text)] sm:text-[44px]"
+            initial={specialistSectionInitial}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: smoothEase }}
+          >
             {lang === 'fr' ? (
               <>
                 Notre équipe{' '}
@@ -315,57 +331,96 @@ export default function AboutTeamBlock() {
                 <span className="text-[var(--mindly-text)]">of specialists</span>
               </>
             )}
-          </h2>
-          <p className={`mt-5 max-w-[880px] ${leadTextClass}`}>
+          </motion.h2>
+          <motion.p
+            className={`mt-5 max-w-[880px] ${leadTextClass}`}
+            initial={specialistItemInitial}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.45 }}
+            transition={{ duration: 0.35, delay: 0.18, ease: smoothEase }}
+          >
             {lang === 'fr'
               ? 'Chaque étudiant peut choisir le spécialiste le plus adapté à ses besoins pour un accompagnement personnalisé, humain et rassurant.'
               : eq.specialistesDesc}
-          </p>
+          </motion.p>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {specialistes.map((specialiste) => (
-            <Card
+          {specialistes.map((specialiste, index) => (
+            <motion.div
               key={specialiste.nom}
-              className="group relative min-h-[300px] overflow-hidden rounded-[1.5rem] border border-[var(--mindly-border)] bg-white p-5 shadow-[0_14px_36px_rgba(111,77,215,0.10)] transition-all duration-300 hover:-translate-y-[3px] hover:border-[var(--mindly-purple-border)] hover:shadow-[0_20px_52px_rgba(111,77,215,0.16)]"
+              initial={specialistCardInitial}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65, delay: 0.1 + index * 0.1, ease: smoothEase }}
             >
-              <CardContent className="relative flex flex-col p-0">
-                <div className="flex items-start justify-between gap-3">
-                  <AppBadge size="sm" className={familyBadgeClass}>
-                    {lang === 'fr' ? specialiste.titreFr : specialiste.titreEn}
-                  </AppBadge>
-                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[1rem] border border-[var(--mindly-border)] bg-[var(--mindly-lavender-300)]">
-                    <span className="absolute inset-0 flex items-center justify-center text-[13px] font-semibold text-[var(--mindly-purple-note)]">
-                      {specialiste.nom.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
-                    </span>
-                    {specialiste.photo ? (
-                      <Image src={specialiste.photo} alt={specialiste.nom} fill className="object-cover object-center" sizes="64px" />
-                    ) : null}
-                  </div>
-                </div>
-                <p className="mt-4 text-[18px] font-bold leading-tight text-[var(--mindly-text)]">{specialiste.nom}</p>
-                <div className="mt-1.5 flex items-center gap-2">
-                  <span className="text-[13px] tracking-[0.22em] text-[var(--mindly-warning)]">★★★★★</span>
-                  <span className="text-[13px] font-semibold text-[var(--mindly-primary-muted)]">{specialiste.note}</span>
-                </div>
-                <p className={descriptionTextClass}>
-                  {lang === 'fr' ? specialiste.descriptionFr : specialiste.descriptionEn}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {(lang === 'fr' ? specialiste.specialitesFr : specialiste.specialitesEn).map((specialite) => (
-                    <AppBadge
-                      key={`${specialiste.nom}-${specialite}`}
-                      size="xs"
-                      className="border-[var(--mindly-lavender-700)] bg-[var(--mindly-bg)] text-[var(--mindly-primary-muted)] font-medium tracking-[0.06em]"
-                    >
-                      {specialite}
+              <Card
+                className="group relative min-h-[300px] overflow-hidden rounded-[1.5rem] border border-[var(--mindly-border)] bg-[var(--mindly-surface)] p-5 shadow-[0_14px_36px_rgba(111,77,215,0.10)] transition-all duration-300 hover:-translate-y-[3px] hover:border-[var(--mindly-purple-border)] hover:shadow-[0_20px_52px_rgba(111,77,215,0.16)]"
+              >
+                <CardContent className="relative flex flex-col p-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <AppBadge size="sm" className={familyBadgeClass}>
+                      {lang === 'fr' ? specialiste.titreFr : specialiste.titreEn}
                     </AppBadge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[1rem] border border-[var(--mindly-border)] bg-[var(--mindly-lavender-300)]">
+                      <span className="absolute inset-0 flex items-center justify-center text-[13px] font-semibold text-[var(--mindly-purple-note)]">
+                        {specialiste.nom.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
+                      </span>
+                      {specialiste.photo ? (
+                        <Image src={specialiste.photo} alt={specialiste.nom} fill className="object-cover object-center" sizes="64px" />
+                      ) : null}
+                    </div>
+                  </div>
+                  <motion.p
+                    className="mt-4 text-[18px] font-bold leading-tight text-[var(--mindly-text)]"
+                    initial={specialistItemInitial}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.35, delay: 0.24 + index * 0.1, ease: smoothEase }}
+                  >
+                    {specialiste.nom}
+                  </motion.p>
+                  <motion.div
+                    className="mt-1.5 flex items-center gap-2"
+                    initial={specialistItemInitial}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.35, delay: 0.28 + index * 0.1, ease: smoothEase }}
+                  >
+                    <span className="text-[13px] tracking-[0.22em] text-[var(--mindly-warning)]">?????</span>
+                    <span className="text-[13px] font-semibold text-[var(--mindly-primary-muted)]">{specialiste.note}</span>
+                  </motion.div>
+                  <motion.p
+                    className={descriptionTextClass}
+                    initial={specialistItemInitial}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.35, delay: 0.32 + index * 0.1, ease: smoothEase }}
+                  >
+                    {lang === 'fr' ? specialiste.descriptionFr : specialiste.descriptionEn}
+                  </motion.p>
+                  <motion.div
+                    className="mt-4 flex flex-wrap gap-2"
+                    initial={specialistItemInitial}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.35, delay: 0.36 + index * 0.1, ease: smoothEase }}
+                  >
+                    {(lang === 'fr' ? specialiste.specialitesFr : specialiste.specialitesEn).map((specialite) => (
+                      <AppBadge
+                        key={`${specialiste.nom}-${specialite}`}
+                        size="xs"
+                        className="border-[var(--mindly-lavender-700)] bg-[var(--mindly-bg)] text-[var(--mindly-primary-muted)] font-medium tracking-[0.06em]"
+                      >
+                        {specialite}
+                      </AppBadge>
+                    ))}
+                  </motion.div>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

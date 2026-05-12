@@ -131,7 +131,7 @@ export function StudentCheckinClient() {
                 step={0.5}
                 value={sleep}
                 onChange={(e) => setSleep(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-gradient-to-r from-indigo-300 to-violet-400 accent-indigo-600"
+                className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(90deg,#895ef8,#a987ff)] accent-[#895ef8]"
               />
               <div className="mt-1.5 flex justify-between text-[10px] text-slate-400">
                 <span>0h</span>
@@ -146,7 +146,7 @@ export function StudentCheckinClient() {
                   type="button"
                   onClick={() => setSleep(h)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                    sleep === h ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    sleep === h ? 'bg-[linear-gradient(90deg,#895ef8,#a987ff)] text-white' : 'bg-[var(--mindly-primary-soft-3)] text-[var(--mindly-purple-muted)] hover:bg-[var(--mindly-primary-soft-2)]'
                   }`}
                 >
                   {h}h
@@ -224,7 +224,7 @@ export function StudentCheckinClient() {
           <button
             type="submit"
             disabled={!mood}
-            className="w-full rounded-2xl bg-gradient-to-r from-[#faf7fd] to-[#ede0f8] py-4 text-sm font-bold text-white shadow-[0_6px_24px_rgba(139,99,245,0.35)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] py-4 text-sm font-bold text-white shadow-[0_6px_24px_rgba(139,99,245,0.35)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Enregistrer mon check-in du jour →
           </button>

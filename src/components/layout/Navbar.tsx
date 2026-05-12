@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Languages, Menu, Moon, Sun, X } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { appBadgeCtaClass } from '@/components/shared/AppBadge'
+import { appBadgeCtaClass } from '@/components/ui/badge'
 
 export function Navbar() {
   const pathname = usePathname()

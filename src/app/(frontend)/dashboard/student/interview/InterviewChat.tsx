@@ -231,7 +231,7 @@ export function InterviewChat() {
         <div className="max-h-[480px] min-h-[320px] space-y-4 overflow-y-auto rounded-[20px] border border-slate-100 bg-gradient-to-b from-slate-50/80 to-white p-4">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#faf7fd] to-[#ede0f8] text-2xl shadow-[0_4px_20px_rgba(139,99,245,0.3)]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0ebff,#d4c5fb)] text-2xl shadow-[0_4px_20px_rgba(139,99,245,0.3)]">
                 🧠
               </div>
               <p className="mt-3 text-base font-bold text-slate-800">Bienvenue</p>
@@ -248,14 +248,14 @@ export function InterviewChat() {
               className={`flex items-end gap-2 ${item.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {item.role === 'ai' && (
-                <div className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#faf7fd] to-[#ede0f8] text-xs font-bold text-white shadow-sm">
+                <div className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0ebff,#d4c5fb)] text-xs font-bold text-white shadow-sm">
                   IA
                 </div>
               )}
               <div
                 className={`max-w-[82%] rounded-[20px] px-4 py-3 shadow-sm ${
                   item.role === 'user'
-                    ? 'bg-gradient-to-br from-[#faf7fd] to-[#ede0f8] text-white'
+                    ? 'bg-[linear-gradient(135deg,#f0ebff,#d4c5fb)] text-white'
                     : 'border border-slate-200 bg-white text-slate-800'
                 }`}
               >
@@ -276,7 +276,7 @@ export function InterviewChat() {
 
           {isLoading && (
             <div className="flex items-end gap-2 justify-start">
-              <div className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#faf7fd] to-[#ede0f8] text-xs font-bold text-white shadow-sm">
+              <div className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#f0ebff,#d4c5fb)] text-xs font-bold text-white shadow-sm">
                 IA
               </div>
               <div className="rounded-[20px] border border-slate-200 bg-white px-4 py-3 shadow-sm">
@@ -359,7 +359,7 @@ export function InterviewChat() {
               type="button"
               onClick={() => void handleSend()}
               disabled={isLoading || isInterviewFinished || !message.trim()}
-              className="shrink-0 rounded-2xl bg-gradient-to-r from-[#faf7fd] to-[#ede0f8] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(139,99,245,0.3)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="shrink-0 rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(139,99,245,0.3)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white block" />

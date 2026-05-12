@@ -286,7 +286,7 @@ export function MagicLinkConnexion() {
               <button
                 type="button"
                 onClick={handleEnvoi}
-                className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-[10px] bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] px-6 text-[17px] font-bold text-white shadow-[0_18px_36px_rgba(137,94,248,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_rgba(137,94,248,0.38)] active:scale-[0.98]"
+                className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-[10px] bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-6 text-[17px] font-bold text-white shadow-[0_18px_36px_rgba(137,94,248,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_rgba(137,94,248,0.38)] active:scale-[0.98]"
               >
                 <Send className="h-5 w-5 fill-current" />
                 {isFr ? 'Envoyer le lien magique' : 'Send magic link'}

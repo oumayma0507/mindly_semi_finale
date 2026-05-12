@@ -1,7 +1,7 @@
-﻿'use client'
+'use client'
 
 import { ShieldCheck, Sparkles, Star, Users } from 'lucide-react'
-import { AppBadge } from '@/components/shared/AppBadge'
+import { AppBadge } from '@/components/ui/badge'
 import { TextAnimate } from '@/components/ui/text-animate'
 import { useLanguage } from '@/contexts/LanguageContext'
 

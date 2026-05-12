@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -17,7 +17,7 @@ import {
   Wind,
 } from 'lucide-react'
 import RapportFAQFonctionnalites from './RapportFAQFonctionnalites'
-import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 const cards = [
   {
@@ -192,7 +192,7 @@ export default function NutritionBlock() {
                   key={title}
                   className={`min-h-[294px] w-[244px] shrink-0 rounded-[24px] p-6 shadow-[0_18px_44px_rgba(137,94,248,0.12)] transition-all duration-300 hover:-translate-y-[6px] hover:shadow-[0_28px_62px_rgba(137,94,248,0.22)] ${
                     featured
-                      ? 'bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] text-white'
+                      ? 'bg-[linear-gradient(90deg,#895ef8,#a987ff)] text-white'
                       : 'border border-[var(--mindly-border)] bg-white text-[var(--mindly-text-dark)]'
                   } ${isActive ? 'scale-[1.02]' : 'scale-100'}`}
                   style={{ animationDelay: `${index * 80}ms` }}

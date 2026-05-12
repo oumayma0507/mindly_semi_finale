@@ -1,10 +1,9 @@
-﻿'use client'
+'use client'
 
 import {
   Activity,
   CheckSquare,
   CircleAlert,
-  Clock3,
   GraduationCap,
   LayoutDashboard,
   MessageCircle,
@@ -13,9 +12,47 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useState } from 'react'
-import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 type ActorId = 'student' | 'coach' | 'psychologist'
+
+const actorDescriptionClass =
+  'font-[family-name:var(--font-zain)] text-[16px] font-normal leading-[1.75] tracking-normal'
+
+const featureItemTextClass =
+  'font-[family-name:var(--font-zain)] text-[16px] font-normal leading-[1.75] tracking-normal text-[var(--mindly-purple-muted)]'
+
+const getActorCardClass = (isActive: boolean) =>
+  `rounded-[28px] border p-7 text-left transition-all duration-300 ease-out hover:-translate-y-1 ${
+    isActive
+      ? 'border-[#DCCEFF] bg-[linear-gradient(90deg,#895ef8,#a987ff)] text-white shadow-[0_24px_58px_rgba(137,94,248,0.30)] hover:shadow-[0_28px_64px_rgba(137,94,248,0.34)]'
+      : 'border-[#E9E5F5] bg-white text-[#1F0A4E] shadow-[0_18px_44px_rgba(137,94,248,0.10)] hover:shadow-[0_24px_58px_rgba(137,94,248,0.16)]'
+  }`
+
+const getActorIconClass = (isActive: boolean) =>
+  `flex h-12 w-12 items-center justify-center rounded-[14px] transition-all duration-300 ease-out ${
+    isActive ? 'bg-white/16 text-white' : 'bg-[#F3F0FF] text-[#895EF8]'
+  }`
+
+const getActorPillClass = (isActive: boolean) =>
+  `rounded-full px-4 py-2 text-[12px] font-bold uppercase leading-none transition-all duration-300 ease-out ${
+    isActive ? 'bg-white/18 text-white' : 'bg-[#F3F0FF] text-[#895EF8]'
+  }`
+
+const getActorTitleClass = (isActive: boolean, sizeClass = 'text-[28px]') =>
+  `${sizeClass} font-bold leading-none transition-colors duration-300 ease-out ${
+    isActive ? 'text-white' : 'text-[#1F0A4E]'
+  }`
+
+const getActorSubtitleClass = (isActive: boolean) =>
+  `mt-2 text-[15.5px] font-normal leading-none transition-colors duration-300 ease-out ${
+    isActive ? 'text-white/80' : 'text-[#8B7AC8]'
+  }`
+
+const getActorDescriptionClass = (isActive: boolean, extraClass = '') =>
+  `${extraClass} ${actorDescriptionClass} transition-colors duration-300 ease-out ${
+    isActive ? 'text-white/90' : 'text-[var(--mindly-purple-muted)]'
+  }`
 
 const actorFeatures: Record<
   ActorId,
@@ -162,7 +199,7 @@ const actorFeatures: Record<
 }
 
 function Highlight({ children }: { children: ReactNode }) {
-  return <span className="font-bold text-[var(--color-text-strong)]">{children}</span>
+  return <span className="font-normal text-[var(--mindly-purple-muted)]">{children}</span>
 }
 
 function InfoBadge({
@@ -170,19 +207,17 @@ function InfoBadge({
   variant = 'light',
 }: {
   children: ReactNode
-  variant?: 'light' | 'white' | 'live'
+  variant?: 'light' | 'white'
 }) {
   const styles = {
-    light: 'border-[var(--mindly-lavender-600)] bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]',
-    white: 'border-white/35 bg-white/16 text-white',
-    live: 'border-[var(--mindly-lavender-600)] bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]',
+    light: 'border-[#DCCEFF] bg-[#F8F5FF] text-[#895EF8]',
+    white: 'border-white/35 bg-white/15 text-white',
   }
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-[family-name:var(--font-zain)] text-[13px] font-bold leading-none ${styles[variant]}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-[family-name:var(--font-zain)] text-[13px] font-bold leading-none transition-all duration-300 ease-out ${styles[variant]}`}
     >
-      {variant === 'live' && <span className="h-2 w-2 rounded-full bg-[var(--mindly-green)]" />}
       {children}
     </span>
   )
@@ -216,11 +251,7 @@ export function ActeursFonctionnalites() {
           <button
             type="button"
             onClick={() => setActiveActor('student')}
-            className={`relative overflow-hidden rounded-[28px] p-7 text-left shadow-[0_18px_44px_rgba(137,94,248,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(137,94,248,0.16)] ${
-              activeActor === 'student'
-                ? 'bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] text-white shadow-[0_14px_32px_rgba(137,94,248,0.26)]'
-                : 'border border-[var(--color-border-violet-soft)] bg-white text-[var(--color-text-strong)]'
-            }`}
+            className={`relative overflow-hidden ${getActorCardClass(activeActor === 'student')}`}
           >
             <div
               className={`pointer-events-none absolute right-[-80px] top-[-80px] h-56 w-56 rounded-full blur-2xl ${
@@ -230,34 +261,28 @@ export function ActeursFonctionnalites() {
 
             <div className="relative mb-5 flex items-start justify-between gap-4">
               <div
-                className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${
-                  activeActor === 'student' ? 'bg-white/16 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorIconClass(activeActor === 'student')}
               >
                 <GraduationCap className="h-5 w-5" />
               </div>
               <span
-                className={`rounded-full px-4 py-2 text-[12px] font-bold uppercase leading-none ${
-                  activeActor === 'student' ? 'bg-white/18 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorPillClass(activeActor === 'student')}
               >
                 L&apos;ACTEUR PRINCIPAL
               </span>
             </div>
 
-            <h3 className="relative text-[30px] font-bold leading-none">Étudiant·e</h3>
+            <h3 className={`relative ${getActorTitleClass(activeActor === 'student', 'text-[30px]')}`}>
+              Étudiant·e
+            </h3>
             <p
-              className={`relative mt-2 text-[15.5px] font-normal leading-none ${
-                activeActor === 'student' ? 'text-white/78' : 'text-[var(--mindly-purple-muted)]'
-              }`}
+              className={`relative ${getActorSubtitleClass(activeActor === 'student')}`}
             >
               Utilisateur central de la plateforme
             </p>
 
             <p
-              className={`relative mt-6 max-w-[560px] text-[17px] leading-[1.75] ${
-                activeActor === 'student' ? 'font-bold text-white' : 'font-bold text-[var(--color-text-strong)]'
-              }`}
+              className={getActorDescriptionClass(activeActor === 'student', 'relative mt-6 max-w-[560px]')}
             >
               Accède à un espace complet de bien-être mental : entretiens IA, journal de rêves,
               coaching et suivi personnalisé tout en un seul endroit sécurisé.
@@ -278,42 +303,30 @@ export function ActeursFonctionnalites() {
           <button
             type="button"
             onClick={() => setActiveActor('coach')}
-            className={`rounded-[28px] p-7 text-left shadow-[0_18px_44px_rgba(137,94,248,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(137,94,248,0.16)] ${
-              activeActor === 'coach'
-                ? 'bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] text-white shadow-[0_14px_32px_rgba(137,94,248,0.26)]'
-                : 'border border-[var(--color-border-violet-soft)] bg-white text-[var(--color-text-strong)]'
-            }`}
+            className={getActorCardClass(activeActor === 'coach')}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div
-                className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${
-                  activeActor === 'coach' ? 'bg-white/16 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorIconClass(activeActor === 'coach')}
               >
                 <MessageCircle className="h-5 w-5" />
               </div>
               <span
-                className={`rounded-full px-4 py-2 text-[12px] font-bold uppercase leading-none ${
-                  activeActor === 'coach' ? 'bg-white/18 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorPillClass(activeActor === 'coach')}
               >
                 L&apos;ACCOMPAGNATEUR
               </span>
             </div>
 
-            <h3 className="text-[28px] font-bold leading-none">Coach</h3>
+            <h3 className={getActorTitleClass(activeActor === 'coach')}>Coach</h3>
             <p
-              className={`mt-2 text-[15.5px] font-normal leading-none ${
-                activeActor === 'coach' ? 'text-white/78' : 'text-[var(--mindly-purple-muted)]'
-              }`}
+              className={getActorSubtitleClass(activeActor === 'coach')}
             >
               Suivi actif et bienveillant
             </p>
 
             <p
-              className={`mt-6 text-[17px] leading-[1.75] ${
-                activeActor === 'coach' ? 'font-bold text-white' : 'font-bold text-[var(--color-text-strong)]'
-              }`}
+              className={getActorDescriptionClass(activeActor === 'coach', 'mt-6')}
             >
               Suit les étudiants en difficulté, répond à leurs messages et propose des séances
               d&apos;accompagnement personnalisées.
@@ -321,52 +334,36 @@ export function ActeursFonctionnalites() {
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
               <InfoBadge variant={activeActor === 'coach' ? 'white' : 'light'}>Humain ou IA</InfoBadge>
-              <InfoBadge variant={activeActor === 'coach' ? 'white' : 'live'}>
-                <Clock3 className="h-3.5 w-3.5" />
-                Live
-              </InfoBadge>
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveActor('psychologist')}
-            className={`rounded-[28px] p-7 text-left shadow-[0_18px_44px_rgba(137,94,248,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_58px_rgba(137,94,248,0.16)] ${
-              activeActor === 'psychologist'
-                ? 'bg-[linear-gradient(90deg,var(--mindly-primary),var(--mindly-primary-light))] text-white shadow-[0_14px_32px_rgba(137,94,248,0.26)]'
-                : 'border border-[var(--color-border-violet-soft)] bg-white text-[var(--color-text-strong)]'
-            }`}
+            className={getActorCardClass(activeActor === 'psychologist')}
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div
-                className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${
-                  activeActor === 'psychologist' ? 'bg-white/16 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorIconClass(activeActor === 'psychologist')}
               >
                 <CircleAlert className="h-5 w-5" />
               </div>
               <span
-                className={`rounded-full px-4 py-2 text-[12px] font-bold uppercase leading-none ${
-                  activeActor === 'psychologist' ? 'bg-white/18 text-white' : 'bg-[var(--color-primary-violet-soft)] text-[var(--color-primary-violet)]'
-                }`}
+                className={getActorPillClass(activeActor === 'psychologist')}
               >
                 L&apos;EXPERT CLINIQUE
               </span>
             </div>
 
-            <h3 className="text-[28px] font-bold leading-none">Psychologue</h3>
+            <h3 className={getActorTitleClass(activeActor === 'psychologist')}>Psychologue</h3>
             <p
-              className={`mt-2 text-[15.5px] font-normal leading-none ${
-                activeActor === 'psychologist' ? 'text-white/78' : 'text-[var(--mindly-purple-muted)]'
-              }`}
+              className={getActorSubtitleClass(activeActor === 'psychologist')}
             >
               Intervention et suivi clinique
             </p>
 
             <p
-              className={`mt-6 text-[17px] leading-[1.75] ${
-                activeActor === 'psychologist' ? 'font-bold text-white' : 'font-bold text-[var(--color-text-strong)]'
-              }`}
+              className={getActorDescriptionClass(activeActor === 'psychologist', 'mt-6')}
             >
               Reçoit les étudiants en état critique, gère les rendez-vous et accède aux analyses de
               personnalité partagées.
@@ -390,14 +387,14 @@ export function ActeursFonctionnalites() {
               </div>
               <div>
                 <h3 className="text-[30px] font-bold leading-none text-[var(--color-text-strong)]">{currentFeatures.title}</h3>
-                <p className="mt-3 text-[15.5px] font-normal text-[var(--color-text-strong)]">
+                <p className="mt-3 font-[family-name:var(--font-zain)] text-[16px] font-normal leading-[1.75] tracking-normal text-[var(--mindly-purple-muted)]">
                   {currentFeatures.subtitle}
                 </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--mindly-lavender-600)] bg-[var(--mindly-lavender-50)] px-5 py-2 text-[13px] font-bold leading-none text-[var(--color-text-strong)]">
-              <CheckSquare className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DCCEFF] bg-[#F8F5FF] px-5 py-2 font-[family-name:var(--font-zain)] text-[13px] font-bold leading-none text-[#895EF8] transition-all duration-300 ease-out">
+              <CheckSquare className="h-3.5 w-3.5 text-[#895EF8]" />
               {currentFeatures.count}
             </span>
           </div>
@@ -406,14 +403,14 @@ export function ActeursFonctionnalites() {
             {currentFeatures.items.map((item, index) => (
               <div
                 key={item.number}
-                className={`flex min-h-[66px] items-center gap-3 rounded-[18px] border border-[var(--mindly-lavender-600)] bg-[var(--color-primary-violet-soft)] px-4 text-[16px] font-bold leading-[1.35] text-[var(--color-text-strong)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--mindly-lavender-50)] hover:shadow-[0_12px_28px_rgba(137,94,248,0.10)] ${
+                className={`flex min-h-[66px] items-center gap-3 rounded-full border border-[#DCCEFF] bg-[#F8F5FF] px-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#DCCEFF] hover:bg-[#F3F0FF] hover:shadow-[0_12px_28px_rgba(137,94,248,0.10)] ${
                   index >= 6 ? 'xl:col-span-2' : ''
                 }`}
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-violet)] text-[15px] font-bold text-white shadow-[0_8px_18px_rgba(137,94,248,0.24)]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#895EF8] text-[15px] font-bold text-white shadow-[0_8px_18px_rgba(137,94,248,0.24)]">
                   {item.number}
                 </span>
-                <span>{item.content}</span>
+                <span className={featureItemTextClass}>{item.content}</span>
               </div>
             ))}
           </div>

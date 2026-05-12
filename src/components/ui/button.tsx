@@ -5,18 +5,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/utilities/ui"
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-2xl border border-transparent bg-[linear-gradient(90deg,#895EF8_0%,#A987FF_100%)] font-[family-name:var(--font-zain)] font-bold text-white shadow-[0_8px_28px_rgba(137,94,248,0.42)] ring-offset-background transition-all duration-300 after:pointer-events-none after:absolute after:inset-0 after:bg-white/0 after:transition-all after:duration-300 hover:-translate-y-[3px] hover:shadow-[0_14px_40px_rgba(137,94,248,0.54)] hover:after:bg-white/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CFA5E7] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:translate-y-0 active:scale-[0.99] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-2xl border border-transparent bg-[image:var(--mindly-gradient-primary)] font-[family-name:var(--font-zain)] font-bold text-[var(--mindly-white)] shadow-[var(--mindly-shadow-sm)] ring-offset-background transition-all duration-300 after:pointer-events-none after:absolute after:inset-0 after:bg-[var(--mindly-white)] after:opacity-0 after:transition-all after:duration-300 hover:-translate-y-[3px] hover:shadow-[var(--mindly-shadow-xl)] hover:after:opacity-[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mindly-primary-light)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:translate-y-0 active:scale-[0.99] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        primary: "",
         default: "",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border-[#cfc0f5] bg-[#f0ebff] text-[#6a4de0] shadow-[0_8px_20px_rgba(183,114,213,0.18)] hover:shadow-[0_14px_34px_rgba(183,114,213,0.28)] hover:after:bg-white/[0.18]",
+          "border-[var(--mindly-border-violet)] bg-[var(--mindly-primary-soft-3)] text-[var(--mindly-primary-muted)] shadow-[var(--mindly-shadow-xs)] hover:shadow-[var(--mindly-shadow-sm)] hover:after:opacity-[0.18]",
         secondary:
-          "border-[#cfc0f5] bg-[#f0ebff] text-[#6a4de0] shadow-[0_8px_20px_rgba(183,114,213,0.18)] hover:shadow-[0_14px_34px_rgba(183,114,213,0.28)] hover:after:bg-white/[0.18]",
-        ghost: "border-transparent !bg-transparent text-[#6a4de0] shadow-none hover:!bg-[#f0ebff] hover:shadow-[0_8px_20px_rgba(183,114,213,0.18)]",
+          "border-[var(--mindly-border-violet)] bg-[var(--mindly-primary-soft-3)] text-[var(--mindly-primary-muted)] shadow-[var(--mindly-shadow-xs)] hover:shadow-[var(--mindly-shadow-sm)] hover:after:opacity-[0.18]",
+        ghost: "border-transparent !bg-transparent text-[var(--mindly-primary-muted)] shadow-none hover:!bg-[var(--mindly-primary-soft-3)] hover:shadow-[var(--mindly-shadow-xs)]",
         link: "!border-transparent !bg-transparent text-primary !shadow-none underline-offset-4 hover:translate-y-0 hover:underline hover:!shadow-none hover:after:bg-transparent",
       },
       size: {
@@ -25,10 +26,15 @@ const buttonVariants = cva(
         lg: "min-h-[52px] px-10 py-3 text-[17px]",
         icon: "h-10 w-10 rounded-xl p-0",
       },
+      fullWidth: {
+        true: "w-full",
+        false: "",
+      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      fullWidth: false,
     },
   }
 )

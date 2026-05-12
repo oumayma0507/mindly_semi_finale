@@ -35,7 +35,7 @@ export default function LandingHeroBlockComponent(props: LandingHeroBlockProps) 
           <div className="mt-10">
             <Link
               href={primaryButton.href}
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-400 px-8 py-4 text-base font-semibold text-white shadow-[0_10px_30px_rgba(139,92,246,0.28)] transition hover:from-violet-600 hover:to-fuchsia-500"
+              className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-8 py-4 text-base font-semibold text-white shadow-[0_10px_30px_rgba(139,92,246,0.28)] transition hover:opacity-95"
             >
               {primaryButton.label}
             </Link>

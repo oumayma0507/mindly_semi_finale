@@ -1,8 +1,8 @@
-﻿'use client'
+'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
 import { Building2, Target, UserRoundCheck } from 'lucide-react'
-import { AppBadge, sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { AppBadge, sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { useLanguage } from '@/contexts/LanguageContext'
 
@@ -14,9 +14,72 @@ export default function AboutVisionBlock() {
   const isFr = lang === 'fr'
   const shouldReduceMotion = useReducedMotion()
   const smoothEase = [0.22, 1, 0.36, 1] as const
-  const titleInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }
+  const visionCardInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }
+  const visionBadgeInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -18 }
+  const visionItemInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }
+  const visionWordInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
   const timelineInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
   const statInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }
+  const visionCardVariants = {
+    hidden: visionCardInitial,
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.82,
+        ease: smoothEase,
+        staggerChildren: shouldReduceMotion ? 0 : 0.13,
+        delayChildren: shouldReduceMotion ? 0 : 0.16,
+      },
+    },
+    hover: {
+      y: shouldReduceMotion ? 0 : -5,
+      transition: { duration: 0.38, ease: smoothEase },
+    },
+  }
+  const visionBadgeVariants = {
+    hidden: visionBadgeInitial,
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: smoothEase },
+    },
+  }
+  const visionTitleVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.045,
+        delayChildren: shouldReduceMotion ? 0 : 0.03,
+      },
+    },
+  }
+  const visionWordVariants = {
+    hidden: visionWordInitial,
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.46, ease: smoothEase },
+    },
+  }
+  const visionItemVariants = {
+    hidden: visionItemInitial,
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.52, ease: smoothEase },
+    },
+  }
+  const visionShineVariants = {
+    hidden: { opacity: 0, x: '-140%' },
+    visible: { opacity: 0, x: '-140%' },
+    hover: {
+      opacity: [0, 0.34, 0],
+      x: '360%',
+      transition: { duration: 1.15, ease: smoothEase },
+    },
+  }
 
   const etapes = isFr
     ? [
@@ -66,31 +129,85 @@ export default function AboutVisionBlock() {
         { Icon: UserRoundCheck, titre: '20 partner specialists', description: 'Coaches, psychologists, and nutritionists committed to student support.' },
       ]
 
+  const visionTitle = isFr
+    ? 'Nos objectifs pour les universites tunisiennes'
+    : 'Our goals for Tunisian universities'
+  const visionDescription = isFr
+    ? "Mindly ambitionne de devenir la solution de reference pour le bien-etre etudiant dans toutes les universites tunisiennes d'ici 2028, avec un focus sur la nutrition."
+    : 'Mindly aims to become the reference student wellness solution across Tunisian universities by 2028, with a strong focus on nutrition.'
+  const visionTitleWords = visionTitle.split(' ')
+
   return (
     <section id="vision-2028" className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-16 font-[family-name:var(--font-zain)]">
       <motion.div
-        className="space-y-6 rounded-[2rem] border border-[var(--mindly-primary-soft)] bg-white p-8 shadow-[0_18px_44px_rgba(111,77,215,0.10)]"
-        initial={titleInitial}
-        whileInView={{ opacity: 1, y: 0 }}
+        className="group relative overflow-hidden rounded-[2rem] border border-[var(--mindly-primary-soft)] p-8 shadow-[var(--mindly-shadow-lg)] transition-[border-color,box-shadow] duration-300 ease-out will-change-transform hover:border-[var(--mindly-border-strong)] hover:shadow-[var(--mindly-shadow-xl)] sm:p-9"
+        variants={visionCardVariants}
+        initial="hidden"
+        whileInView="visible"
+        whileHover={shouldReduceMotion ? undefined : 'hover'}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: smoothEase }}
+        style={{
+          background:
+            'radial-gradient(circle at 10% 0%, var(--mindly-lavender-250) 0%, transparent 34%), radial-gradient(circle at 92% 92%, var(--mindly-secondary-soft) 0%, transparent 32%), var(--mindly-surface)',
+        }}
       >
-        <AppBadge
-          dot
-          dotClassName={sectionBadgeDotClass}
-          variant="outline"
-          className={sectionBadgeClass}
-        >
-          {isFr ? 'Vision 2028' : 'Vision 2028'}
-        </AppBadge>
-        <h2 className="text-[40px] font-bold leading-[1.06] tracking-normal text-[var(--mindly-text)] sm:text-[50px]">
-          {isFr ? 'Nos objectifs pour les universites tunisiennes' : 'Our goals for Tunisian universities'}
-        </h2>
-        <p className={`max-w-[980px] ${descriptionTextClass}`}>
-          {isFr
-            ? "Mindly ambitionne de devenir la solution de reference pour le bien-etre etudiant dans toutes les universites tunisiennes d'ici 2028, avec un focus sur la nutrition."
-            : 'Mindly aims to become the reference student wellness solution across Tunisian universities by 2028, with a strong focus on nutrition.'}
-        </p>
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-16 -top-16 h-44 w-44 rounded-full bg-[var(--mindly-primary)]/10 blur-3xl"
+          animate={shouldReduceMotion ? undefined : { y: [0, 8, 0], x: [0, 6, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 right-6 h-52 w-52 rounded-full bg-[var(--mindly-primary-light)]/10 blur-3xl"
+          animate={shouldReduceMotion ? undefined : { y: [0, -10, 0], x: [0, -8, 0] }}
+          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-1/4 top-6 h-24 w-24 rounded-full bg-[var(--mindly-secondary)]/8 blur-2xl"
+          animate={shouldReduceMotion ? undefined : { y: [0, 7, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 rotate-12 bg-gradient-to-r from-transparent via-[var(--mindly-white)]/60 to-transparent blur-sm"
+          variants={visionShineVariants}
+        />
+
+        <div className="relative z-10 space-y-6">
+          <motion.div variants={visionBadgeVariants}>
+            <AppBadge
+              dot
+              dotClassName={sectionBadgeDotClass}
+              variant="outline"
+              className={sectionBadgeClass}
+            >
+              {isFr ? 'Vision 2028' : 'Vision 2028'}
+            </AppBadge>
+          </motion.div>
+          <motion.h2
+            className="text-[40px] font-bold leading-[1.06] tracking-normal text-[var(--mindly-text)] sm:text-[50px]"
+            variants={visionTitleVariants}
+          >
+            {visionTitleWords.map((word, index) => (
+              <motion.span
+                key={`${word}-${index}`}
+                className="inline-block"
+                variants={visionWordVariants}
+              >
+                {word}
+                {index < visionTitleWords.length - 1 ? '\u00A0' : ''}
+              </motion.span>
+            ))}
+          </motion.h2>
+          <motion.p
+            className={`max-w-[980px] ${descriptionTextClass}`}
+            variants={visionItemVariants}
+          >
+            {visionDescription}
+          </motion.p>
+        </div>
       </motion.div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -103,7 +220,7 @@ export default function AboutVisionBlock() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.08 + index * 0.08, ease: smoothEase }}
           >
-            <Card className="relative h-full overflow-hidden rounded-[2rem] border border-[var(--mindly-border)] bg-white p-0 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
+            <Card className="relative h-full overflow-hidden rounded-[2rem] border border-[var(--mindly-border)] bg-[var(--mindly-surface)] p-0 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
               <CardContent className="relative flex h-full flex-col space-y-5 p-7">
                 <div className="flex items-center gap-4">
                   <AppBadge size="sm" className="border-[var(--mindly-lavender-700)] bg-[var(--mindly-lavender-300)] text-[var(--mindly-purple-note)] font-semibold text-[15px]">
@@ -128,7 +245,7 @@ export default function AboutVisionBlock() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5, delay: 0.34 + index * 0.07, ease: smoothEase }}
           >
-            <Card className="relative h-full overflow-hidden rounded-[2rem] border border-[var(--mindly-border)] bg-white p-0 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
+            <Card className="relative h-full overflow-hidden rounded-[2rem] border border-[var(--mindly-border)] bg-[var(--mindly-surface)] p-0 shadow-[0_16px_38px_rgba(111,77,215,0.10)] transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-[var(--mindly-primary-soft)] hover:shadow-[0_22px_54px_rgba(111,77,215,0.14)]">
               <CardContent className="relative flex h-full flex-col space-y-5 p-7">
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-[1.25rem] bg-[var(--mindly-secondary)]/10">
                   <objectif.Icon className="h-6 w-6 text-[var(--mindly-primary-muted)]" />

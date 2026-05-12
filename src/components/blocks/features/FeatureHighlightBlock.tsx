@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -17,7 +17,7 @@ import {
   UserRoundCheck,
   Video,
 } from 'lucide-react'
-import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 type FeatureCard = {
   number: string
@@ -25,8 +25,6 @@ type FeatureCard = {
   tagline: string
   icon: ReactNode
   footer: string
-  status: string
-  statusClass?: string
   featured?: boolean
   subs: {
     icon: ReactNode
@@ -42,8 +40,6 @@ const features: FeatureCard[] = [
     tagline: "Connais-toi toi-même grâce à l'IA",
     icon: <Brain className="h-5 w-5" />,
     footer: 'IA · PDF',
-    status: 'GRATUIT',
-    statusClass: 'bg-[var(--mindly-green-soft)] text-[var(--mindly-green-text)]',
     subs: [
       {
         icon: <Bot className="h-4 w-4" />,
@@ -68,7 +64,6 @@ const features: FeatureCard[] = [
     tagline: 'Explore ton inconscient chaque nuit',
     icon: <Moon className="h-5 w-5" />,
     footer: 'IA · Vidéo',
-    status: 'EXCLUSIF',
     subs: [
       {
         icon: <FileText className="h-4 w-4" />,
@@ -93,8 +88,6 @@ const features: FeatureCard[] = [
     tagline: 'Un soutien humain ou IA quand tu en as besoin',
     icon: <MessageCircle className="h-5 w-5" />,
     footer: 'Humain · IA',
-    status: 'LIVE',
-    statusClass: 'bg-[var(--mindly-green-soft)] text-[var(--mindly-green-text)]',
     subs: [
       {
         icon: <Bot className="h-4 w-4" />,
@@ -119,8 +112,6 @@ const features: FeatureCard[] = [
     tagline: 'Une aide prioritaire quand la situation devient critique',
     icon: <HeartPulse className="h-5 w-5" />,
     footer: 'Prioritaire',
-    status: 'URGENT',
-    statusClass: 'bg-[var(--mindly-red-soft)] text-[var(--mindly-red-text)]',
     subs: [
       {
         icon: <AlertTriangle className="h-4 w-4" />,
@@ -289,7 +280,7 @@ export default function FeatureHighlightBlock() {
               </motion.div>
 
               <motion.div
-                className="relative mt-7 flex items-center justify-between gap-2"
+                className="relative mt-7 flex items-center"
                 initial={innerInitial}
                 whileInView={innerAnimate}
                 viewport={{ once: true, amount: 0.45 }}
@@ -303,21 +294,6 @@ export default function FeatureHighlightBlock() {
                   transition={{ duration: 0.35, delay: shouldReduceMotion ? 0 : index * 0.1 + 0.32, ease: smoothEase }}
                 >
                   {feature.footer}
-                </motion.span>
-
-                <motion.span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12px] font-bold leading-none ${
-                    feature.statusClass ?? 'bg-[var(--mindly-lavender-200)] text-[var(--mindly-primary)]'
-                  }`}
-                  initial={innerInitial}
-                  whileInView={innerAnimate}
-                  viewport={{ once: true, amount: 0.45 }}
-                  transition={{ duration: 0.35, delay: shouldReduceMotion ? 0 : index * 0.1 + 0.36, ease: smoothEase }}
-                >
-                  {feature.status === 'LIVE' && (
-                    <span className="h-2 w-2 rounded-full bg-[var(--mindly-green)]" />
-                  )}
-                  {feature.status}
                 </motion.span>
               </motion.div>
             </motion.article>

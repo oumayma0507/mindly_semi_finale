@@ -1,7 +1,8 @@
 ﻿'use client'
 import { useState } from 'react'
 import { Bug, CircleHelp, Eye, KeyRound, Lock, Mail, MailCheck, MessageSquare, User, Building2 } from 'lucide-react'
-import { AppButton } from '@/components/shared/AppButton'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 import { useLanguage } from '@/contexts/LanguageContext'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -42,13 +43,13 @@ function ProgressBar({ form, label }: { form: FormState; label: string }) {
         </span>
         <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--mindly-purple-muted)', transform: 'scale(.6)', transformOrigin: 'center right' }}>{score}%</span>
       </div>
-      <div style={{ height: 5, borderRadius: 999, background: 'var(--mindly-input-soft)', overflow: 'hidden' }}>
+      <div style={{ height: 5, borderRadius: 999, background: 'var(--mindly-primary-soft-3)', overflow: 'hidden' }}>
         <div
           style={{
             height: '100%',
             width: `${score}%`,
             borderRadius: 999,
-            background: 'linear-gradient(90deg, var(--mindly-primary), var(--mindly-primary-light))',
+            background: 'var(--mindly-gradient-cta)',
             transition: 'width .4s cubic-bezier(.34,1.2,.64,1)',
           }}
         />
@@ -102,7 +103,7 @@ function InputField({
             padding: '11px 14px 11px 38px',
             fontSize: 13.5,
             color: 'var(--mindly-purple-muted)',
-            background: 'var(--mindly-white)',
+            background: 'var(--mindly-primary-soft-3)',
             outline: 'none',
             fontFamily: 'inherit',
             boxShadow: error ? '0 0 0 3px rgba(220,38,38,.1)' : focused ? '0 0 0 3px rgba(124,58,237,.13)' : 'none',
@@ -140,8 +141,10 @@ function SubjectSelector({
         {subjects.map(s => {
           const active = value === s.val
           return (
-            <button
+            <Button
               key={s.val}
+              type="button"
+              variant="ghost"
               onClick={() => onChange(s.val)}
               style={{
                 display: 'flex',
@@ -151,7 +154,8 @@ function SubjectSelector({
                 borderRadius: 13,
                 fontFamily: 'inherit',
                 border: `1.5px solid ${active ? 'var(--mindly-primary)' : 'var(--mindly-primary)'}`,
-                background: active ? 'var(--mindly-lavender-150)' : 'var(--mindly-white)',
+                background: active ? 'var(--mindly-gradient-cta)' : 'var(--mindly-primary-soft-3)',
+                color: active ? 'var(--mindly-white)' : 'var(--mindly-purple-muted)',
                 cursor: 'pointer',
                 textAlign: 'left',
                 boxShadow: active ? '0 0 0 3px rgba(124,58,237,.1)' : 'none',
@@ -165,8 +169,8 @@ function SubjectSelector({
                 })()}
               </span>
               <div style={{ flex: 1 }}>
-                <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: 'var(--mindly-purple-muted)', marginBottom: 1 }}>{s.name}</span>
-                <span style={{ fontSize: 11, color: 'var(--mindly-purple-muted)' }}>{s.desc}</span>
+                <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: active ? 'var(--mindly-white)' : 'var(--mindly-purple-muted)', marginBottom: 1 }}>{s.name}</span>
+                <span style={{ fontSize: 11, color: active ? 'rgb(255 255 255 / 0.82)' : 'var(--mindly-purple-muted)' }}>{s.desc}</span>
               </div>
               {active && (
                 <div
@@ -174,7 +178,7 @@ function SubjectSelector({
                     width: 16,
                     height: 16,
                     borderRadius: '50%',
-                    background: 'var(--mindly-primary)',
+                    background: 'rgb(255 255 255 / 0.22)',
                     color: 'var(--mindly-white)',
                     fontSize: 9,
                     fontWeight: 900,
@@ -187,7 +191,7 @@ function SubjectSelector({
                   ✓
                 </div>
               )}
-            </button>
+            </Button>
           )
         })}
       </div>
@@ -235,20 +239,20 @@ function MessageField({
           padding: '11px 14px',
           fontSize: 13.5,
           color: 'var(--mindly-purple-muted)',
-          background: 'var(--mindly-white)',
+          background: 'var(--mindly-primary-soft-3)',
           outline: 'none',
           resize: 'vertical',
           boxShadow: error ? '0 0 0 3px rgba(220,38,38,.1)' : focused ? '0 0 0 3px rgba(124,58,237,.13)' : 'none',
           transition: 'border-color .2s, box-shadow .2s',
         }}
       />
-      <div style={{ height: 2, borderRadius: 999, background: 'var(--mindly-primary)', marginTop: 5, overflow: 'hidden' }}>
+      <div style={{ height: 2, borderRadius: 999, background: 'var(--mindly-gradient-cta)', marginTop: 5, overflow: 'hidden' }}>
         <div
           style={{
             height: '100%',
             width: `${pct}%`,
             borderRadius: 999,
-            background: value.length > 450 ? 'var(--mindly-danger)' : value.length > 300 ? 'var(--mindly-orange)' : 'var(--mindly-primary)',
+            background: value.length > 450 ? 'var(--mindly-danger)' : value.length > 300 ? 'var(--mindly-orange)' : 'var(--mindly-gradient-cta)',
             transition: 'width .2s, background .2s',
           }}
         />
@@ -297,18 +301,21 @@ function SuccessScreen({
           { Icon: Eye, title: copy.read, desc: copy.readDesc },
           { Icon: MessageSquare, title: copy.reply, desc: copy.replyDesc },
         ].map((step, i) => (
-          <div key={i} style={{ background: 'var(--mindly-white)', border: '1px solid var(--mindly-white)', borderRadius: 12, padding: 12, textAlign: 'left' }}>
+          <Card key={i} variant="surface" radius="md" padding="sm" style={{ textAlign: 'left' }}>
             <div style={{ marginBottom: 6 }}><step.Icon className="h-4 w-4 text-[var(--mindly-purple-icon)]" /></div>
             <div style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--mindly-purple-muted)', marginBottom: 3 }}>{step.title}</div>
             <div style={{ fontSize: 11, color: 'var(--mindly-purple-muted)', lineHeight: 1.5 }}>{step.desc}</div>
-          </div>
+          </Card>
         ))}
       </div>
-      <button
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
         onClick={onReset}
         style={{
-          border: '1.5px solid var(--mindly-white)',
-          background: 'var(--mindly-white)',
+          border: '1.5px solid var(--mindly-border)',
+          background: 'var(--mindly-surface)',
           borderRadius: 12,
           padding: '10px 22px',
           fontSize: 13,
@@ -319,7 +326,7 @@ function SuccessScreen({
         }}
       >
         ← {copy.newMessage}
-      </button>
+      </Button>
     </div>
   )
 }
@@ -432,14 +439,14 @@ export default function ContactFormBlock() {
 
   if (submitted) {
     return (
-      <div style={{ background: 'var(--mindly-white)', borderRadius: 20, border: '1.5px solid var(--mindly-white)', padding: 28 }}>
+      <Card variant="surface" radius="lg" padding="md">
         <SuccessScreen email={form.email} onReset={handleReset} copy={copy} />
-      </div>
+      </Card>
     )
   }
 
   return (
-    <div style={{ background: 'var(--mindly-white)', borderRadius: 20, border: '1.5px solid var(--mindly-white)', padding: 28 }}>
+    <Card variant="surface" radius="lg" padding="md">
       <ProgressBar form={form} label={copy.progress} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 14 }}>
@@ -469,7 +476,7 @@ export default function ContactFormBlock() {
           alignItems: 'flex-start',
           gap: 10,
           background: 'var(--mindly-lavender-150)',
-          border: '1px solid var(--mindly-white)',
+          border: '1px solid var(--mindly-border)',
           borderRadius: 12,
           padding: '12px 14px',
           marginBottom: 16,
@@ -481,15 +488,15 @@ export default function ContactFormBlock() {
         </p>
       </div>
 
-      <AppButton
+      <Button
+        type="button"
         onClick={handleSubmit}
         disabled={loading}
         fullWidth
-        size="md"
         className={loading ? 'from-[var(--mindly-primary-light)] to-[var(--mindly-primary)] opacity-80' : ''}
       >
         {loading ? t.contact.submitting : t.contact.submitButton}
-      </AppButton>
-    </div>
+      </Button>
+    </Card>
   )
 }

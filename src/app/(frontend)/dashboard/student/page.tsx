@@ -41,8 +41,8 @@ export default async function StudentDashboardPage() {
   const displayName = (user as any)?.firstName || (user?.email ? user.email.split('@')[0] : 'Étudiant')
 
   const quickActions = [
-    { label: 'Nouvel entretien IA', href: '/dashboard/student/interview', emoji: '🧠', color: 'from-violet-500 to-purple-600' },
-    { label: 'Ajouter un rêve', href: '/dashboard/student/dreams', emoji: '🌙', color: 'from-indigo-500 to-violet-500' },
+    { label: 'Nouvel entretien IA', href: '/dashboard/student/interview', emoji: '🧠', color: 'bg-[linear-gradient(90deg,#895ef8,#a987ff)]' },
+    { label: 'Ajouter un rêve', href: '/dashboard/student/dreams', emoji: '🌙', color: 'bg-[linear-gradient(90deg,#895ef8,#a987ff)]' },
     { label: 'Check-in du jour', href: '/dashboard/student/checkin', emoji: '📊', color: 'from-emerald-500 to-teal-500' },
     { label: 'Mes analyses', href: '/dashboard/student/analyses', emoji: '📄', color: 'from-fuchsia-500 to-pink-500' },
   ]
@@ -68,7 +68,7 @@ export default async function StudentDashboardPage() {
               href={action.href}
               className="group flex items-center gap-3 rounded-[20px] border border-white/60 bg-white/85 p-4 shadow-sm transition hover:shadow-md hover:-translate-y-0.5"
             >
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${action.color} text-lg shadow-sm`}>
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${action.color} text-lg shadow-sm`}>
                 {action.emoji}
               </div>
               <span className="text-sm font-semibold text-slate-700 group-hover:text-slate-900">
@@ -131,7 +131,7 @@ export default async function StudentDashboardPage() {
                 <p className="mt-1 text-xs text-slate-400">Décrivez votre premier rêve pour lancer l&apos;analyse IA.</p>
                 <Link
                   href="/dashboard/student/dreams"
-                  className="mt-4 inline-block rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2 text-xs font-semibold text-white"
+                  className="mt-4 inline-block rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-5 py-2 text-xs font-semibold text-white"
                 >
                   Ajouter un rêve
                 </Link>
@@ -172,7 +172,7 @@ export default async function StudentDashboardPage() {
                 <p className="mt-1 text-[11px] text-slate-400">Passez un entretien IA pour obtenir votre profil Big Five.</p>
                 <Link
                   href="/dashboard/student/interview"
-                  className="mt-3 inline-block rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 px-4 py-1.5 text-xs font-semibold text-white"
+                  className="mt-3 inline-block rounded-full bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   Démarrer l&apos;entretien
                 </Link>
@@ -219,7 +219,7 @@ export default async function StudentDashboardPage() {
           </div>
           <Link
             href="/dashboard/student/interview"
-            className="shrink-0 rounded-2xl bg-gradient-to-r from-[#faf7fd] to-[#ede0f8] px-6 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(139,99,245,0.5)] transition hover:opacity-90"
+            className="shrink-0 rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-6 py-3 text-sm font-bold text-white shadow-[0_4px_20px_rgba(139,99,245,0.5)] transition hover:opacity-90"
           >
             Passer l&apos;entretien →
           </Link>

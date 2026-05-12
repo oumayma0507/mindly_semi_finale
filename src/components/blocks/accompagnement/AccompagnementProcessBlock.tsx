@@ -1,10 +1,10 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { BarChart2, Mail, UserRound } from 'lucide-react'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { AppBadge, appBadgeCtaClass, sectionBadgeClass, sectionBadgeDotClass } from '@/components/shared/AppBadge'
+import { AppBadge, appBadgeCtaClass, sectionBadgeClass, sectionBadgeDotClass } from '@/components/ui/badge'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -86,7 +86,7 @@ export default function AccompagnementProcessBlock() {
                   variants={fadeUp}
                   className="group relative overflow-visible rounded-[28px] border border-[var(--mindly-border)] bg-white p-6 pt-16 text-center shadow-[0_12px_36px_rgba(137,94,248,0.08)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_56px_rgba(137,94,248,0.16)]"
                 >
-                  <div className="absolute inset-x-0 top-0 h-[3.5px] rounded-t-[28px] bg-gradient-to-r from-[var(--mindly-primary)] to-[var(--mindly-primary-light)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 top-0 h-[3.5px] rounded-t-[28px] bg-[linear-gradient(90deg,#895ef8,#a987ff)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                   {index < steps.length - 1 && (
                     <span className="absolute right-[-18px] top-10 z-20 hidden h-3 w-3 rounded-full border-[2.5px] border-[rgba(137,94,248,0.40)] bg-[var(--mindly-bg)] transition-all duration-300 group-hover:scale-125 group-hover:border-[var(--mindly-primary)] lg:block" />
@@ -95,12 +95,12 @@ export default function AccompagnementProcessBlock() {
                   <motion.div
                     whileHover={{ y: -4, scale: 1.08 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                    className="absolute left-1/2 top-0 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--mindly-border)] bg-white text-[var(--mindly-primary)] shadow-[0_12px_28px_rgba(137,94,248,0.16)] ring-0 ring-[var(--mindly-primary-light)]/0 transition-all duration-300 group-hover:ring-4 group-hover:ring-[var(--mindly-primary-light)]/20"
+                    className="absolute left-1/2 top-0 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--mindly-primary-soft)] bg-[linear-gradient(90deg,#895ef8,#a987ff)] text-white shadow-[0_12px_28px_rgba(137,94,248,0.22)] ring-0 ring-[var(--mindly-primary-light)]/0 transition-all duration-300 group-hover:ring-4 group-hover:ring-[var(--mindly-primary-light)]/20"
                   >
                     <Icon className="h-6 w-6" />
                   </motion.div>
 
-                  <span className="inline-flex rounded-full border border-[var(--mindly-primary)]/45 bg-[var(--mindly-bg-strong)] px-4 py-1.5 text-[12px] font-normal uppercase tracking-[0.12em] text-[var(--mindly-primary)] transition-all duration-300 group-hover:border-transparent group-hover:bg-gradient-to-r group-hover:from-[var(--mindly-primary)] group-hover:to-[var(--mindly-primary-light)] group-hover:text-white">
+                  <span className="inline-flex rounded-full border border-[var(--mindly-primary)]/45 bg-[var(--mindly-bg-strong)] px-4 py-1.5 text-[12px] font-normal uppercase tracking-[0.12em] text-[var(--mindly-primary)] transition-all duration-300 group-hover:border-transparent group-hover:bg-[linear-gradient(90deg,#895ef8,#a987ff)] group-hover:text-white">
                     {isFr ? 'Étape' : 'Step'} {step.id}
                   </span>
 
@@ -118,11 +118,9 @@ export default function AccompagnementProcessBlock() {
         </div>
 
         <div className="mt-12 text-center">
-          <AppBadge asChild size="md" className={appBadgeCtaClass}>
-            <Link href="/se-connecter">
-              <span className="relative z-10">{t.processus.cta} →</span>
-            </Link>
-          </AppBadge>
+          <Link href="/se-connecter" className={appBadgeCtaClass}>
+            <span className="relative z-10">{t.processus.cta} ?</span>
+          </Link>
 
           <p className="mt-4 text-[14px] font-normal text-[var(--mindly-purple-muted)]">
             <span className="bg-gradient-to-r from-[var(--mindly-primary)] to-[var(--mindly-primary-light)] bg-clip-text font-bold text-transparent">

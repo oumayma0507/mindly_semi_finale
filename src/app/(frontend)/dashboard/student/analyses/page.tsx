@@ -150,7 +150,7 @@ export default async function StudentAnalysesPage() {
               </p>
               <Link
                 href="/dashboard/student/interview"
-                className="mt-5 inline-block rounded-2xl bg-gradient-to-r from-[#faf7fd] to-[#ede0f8] px-6 py-2.5 text-sm font-bold text-white shadow-md"
+                className="mt-5 inline-block rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-6 py-2.5 text-sm font-bold text-white shadow-md"
               >
                 Démarrer l&apos;entretien →
               </Link>

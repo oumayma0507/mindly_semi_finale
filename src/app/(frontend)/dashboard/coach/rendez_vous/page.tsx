@@ -15,7 +15,7 @@ export default function CoachAppointmentsPage() {
       <div className="mb-6 flex justify-end">
         <button
           type="button"
-          className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-400 px-4 py-3 text-sm font-medium text-white shadow-md transition hover:opacity-95"
+          className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(90deg,#895ef8,#a987ff)] px-4 py-3 text-sm font-medium text-white shadow-md transition hover:opacity-95"
         >
           <Plus className="h-4 w-4" />
           Planifier une séance

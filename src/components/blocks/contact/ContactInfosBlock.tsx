@@ -1,9 +1,11 @@
-﻿'use client'
+'use client'
 import { useState } from 'react'
 import type { ComponentType } from 'react'
 import { Handshake, LifeBuoy, Mail } from 'lucide-react'
 import { TEAM_AVATARS } from './contactData'
-import { AppBadge, appBadgeCtaCompactClass } from '@/components/shared/AppBadge'
+import { AppBadge, appBadgeCtaCompactClass } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 function EmailCard({
@@ -30,16 +32,15 @@ function EmailCard({
   }
 
   return (
-    <div
+    <Card
+      variant={copied ? 'gradient' : 'soft'}
+      radius="md"
+      padding="sm"
       onClick={handleCopy}
       style={{
         display: 'flex',
         alignItems: 'center',
         gap: 12,
-        padding: '12px 14px',
-        borderRadius: 14,
-        border: `1.5px solid ${copied ? 'var(--mindly-primary)' : 'var(--mindly-primary)'}`,
-        background: copied ? 'var(--mindly-bg-strong)' : 'var(--mindly-bg)',
         marginBottom: 10,
         cursor: 'pointer',
         transition: 'all .2s',
@@ -51,8 +52,8 @@ function EmailCard({
           width: 36,
           height: 36,
           borderRadius: 10,
-          background: 'var(--mindly-white)',
-          border: '1.5px solid var(--mindly-white)',
+          background: 'var(--mindly-gradient-cta)',
+          border: '1.5px solid rgb(255 255 255 / 0.35)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -60,7 +61,7 @@ function EmailCard({
           flexShrink: 0,
         }}
       >
-        <Icon className="h-4 w-4 text-[var(--mindly-purple-icon)]" />
+        <Icon className="h-4 w-4 text-white" />
       </div>
       <div style={{ flex: 1 }}>
         <div
@@ -69,19 +70,19 @@ function EmailCard({
             fontWeight: 700,
             letterSpacing: '0.13em',
             textTransform: 'uppercase',
-            color: 'var(--mindly-purple-muted)',
+            color: copied ? 'rgb(255 255 255 / 0.78)' : 'var(--mindly-purple-muted)',
             marginBottom: 2,
           }}
         >
           {entry.tag}
         </div>
-        <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--mindly-purple-muted)', marginBottom: 1 }}>{entry.address}</div>
-        <div style={{ fontSize: 11.5, color: 'var(--mindly-purple-muted)' }}>{entry.desc}</div>
+        <div style={{ fontSize: 13, fontWeight: 800, color: copied ? 'var(--mindly-white)' : 'var(--mindly-purple-muted)', marginBottom: 1 }}>{entry.address}</div>
+        <div style={{ fontSize: 11.5, color: copied ? 'rgb(255 255 255 / 0.82)' : 'var(--mindly-purple-muted)' }}>{entry.desc}</div>
       </div>
       <div className={`${appBadgeCtaCompactClass} shrink-0`}>
         {copied ? copiedLabel : copyLabel}
       </div>
-    </div>
+    </Card>
   )
 }
 
@@ -97,8 +98,10 @@ function FaqItem({
   onToggle: () => void
 }) {
   return (
-    <div style={{ borderBottom: '1px solid var(--mindly-white)' }}>
-      <button
+    <div style={{ borderBottom: '1px solid var(--mindly-border)' }}>
+      <Button
+        type="button"
+        variant="ghost"
         onClick={onToggle}
         style={{
           display: 'flex',
@@ -122,7 +125,7 @@ function FaqItem({
             width: 22,
             height: 22,
             borderRadius: '50%',
-            background: open ? 'var(--mindly-primary)' : 'var(--mindly-white)',
+            background: open ? 'var(--mindly-primary)' : 'var(--mindly-surface-soft)',
             color: open ? 'var(--mindly-white)' : 'var(--mindly-purple-muted)',
             display: 'flex',
             alignItems: 'center',
@@ -136,7 +139,7 @@ function FaqItem({
         >
           +
         </div>
-      </button>
+      </Button>
       <div
         style={{
           maxHeight: open ? 120 : 0,
@@ -191,15 +194,7 @@ export default function ContactInfosBlock() {
 
   return (
     <div>
-      <div
-        style={{
-          background: 'var(--mindly-white)',
-          borderRadius: 20,
-          border: '1.5px solid var(--mindly-white)',
-          padding: 24,
-          marginBottom: 16,
-        }}
-      >
+      <Card variant="surface" radius="lg" padding="md" style={{ marginBottom: 16 }}>
         <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--mindly-purple-muted)', marginBottom: 16 }}>
           {isFr ? 'Adresses email' : 'Email addresses'}
         </p>
@@ -208,16 +203,16 @@ export default function ContactInfosBlock() {
             key={i}
             entry={e}
             copyLabel={isFr ? 'Copier' : 'Copy'}
-            copiedLabel={isFr ? '✓ Copie' : '✓ Copied'}
+            copiedLabel={isFr ? '? Copie' : '? Copied'}
           />
         ))}
-      </div>
+      </Card>
 
-      <div
+      <Card
+        variant="soft"
+        radius="lg"
+        padding="md"
         style={{
-          borderRadius: 20,
-          padding: 24,
-          background: 'var(--mindly-bg)',
           color: 'var(--mindly-purple-muted)',
           marginBottom: 16,
           position: 'relative',
@@ -235,7 +230,7 @@ export default function ContactInfosBlock() {
                 width: 34,
                 height: 34,
                 borderRadius: '50%',
-                border: '2.5px solid var(--mindly-white)',
+                border: '2.5px solid var(--mindly-surface)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -256,7 +251,7 @@ export default function ContactInfosBlock() {
               width: 34,
               height: 34,
               borderRadius: '50%',
-              border: '2.5px solid var(--mindly-white)',
+              border: '2.5px solid var(--mindly-surface)',
               marginLeft: -8,
               display: 'flex',
               alignItems: 'center',
@@ -264,7 +259,7 @@ export default function ContactInfosBlock() {
               fontSize: 10,
               fontWeight: 800,
               color: 'var(--mindly-primary-dark)',
-              background: 'var(--mindly-white)',
+              background: 'var(--mindly-surface)',
               flexShrink: 0,
             }}
           >
@@ -276,24 +271,24 @@ export default function ContactInfosBlock() {
           size="md"
           radius="pill"
           casing="normal"
-          className="border-[var(--mindly-lavender-700)] bg-white text-[var(--mindly-purple-muted)]"
+          className="border-[var(--mindly-border-violet)] bg-[var(--mindly-surface)] text-[var(--mindly-purple-muted)]"
           dot
           dotClassName="bg-[var(--mindly-success)]"
         >
           {isFr ? 'En ligne maintenant' : 'Online now'}
         </AppBadge>
-      </div>
+      </Card>
 
-      <div style={{ background: 'var(--mindly-white)', borderRadius: 20, border: '1.5px solid var(--mindly-white)', padding: 24 }}>
+      <Card variant="surface" radius="lg" padding="md">
         <div style={{ marginBottom: 14 }}>
-          <AppBadge variant="outline" size="sm" className="border-[var(--mindly-lavender-700)] bg-white text-[var(--mindly-purple-muted)] tracking-[0.14em]">
+          <AppBadge variant="outline" size="sm" className="border-[var(--mindly-border-violet)] bg-[var(--mindly-surface-soft)] text-[var(--mindly-purple-muted)] tracking-[0.14em]">
             {isFr ? 'FAQ rapide' : 'Quick FAQ'}
           </AppBadge>
         </div>
         {FAQ_ITEMS.map((item, i) => (
           <FaqItem key={i} item={item} index={i} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />
         ))}
-      </div>
+      </Card>
     </div>
   )
 }

@@ -3,7 +3,7 @@
 import React from 'react'
 import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
-import { AppBadge, appBadgeCtaClass } from '@/components/shared/AppBadge'
+import { AppBadge, appBadgeCtaClass } from '@/components/ui/badge'
 import Link from 'next/link'
 
 export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {

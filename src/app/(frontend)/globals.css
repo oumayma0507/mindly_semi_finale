@@ -62,7 +62,7 @@
   --mindly-primary-muted: #6F4DD7;
   --mindly-primary-soft: #D4C5FB;
   --mindly-primary-soft-2: #E9E5F5;
-  --mindly-primary-soft-3: var(--mindly-primary-soft-3);
+  --mindly-primary-soft-3: #F0EBFF;
 
   /* Violet secondaire */
   --mindly-secondary: #B793E6;
@@ -133,6 +133,7 @@
   /* Gradients */
   --mindly-gradient-primary: linear-gradient(90deg, var(--mindly-primary), var(--mindly-primary-light));
   --mindly-gradient-hero: linear-gradient(135deg, var(--mindly-primary), var(--mindly-primary-light));
+  --mindly-gradient-cta: linear-gradient(90deg, #895ef8, #a987ff);
   --mindly-gradient-center: radial-gradient(circle at 50% 10%, #CDBBFF 0%, var(--mindly-primary) 56%, var(--mindly-primary-dark) 100%);
 
   /* Ombres */
